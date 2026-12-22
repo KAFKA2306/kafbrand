@@ -18,7 +18,7 @@
     "license_type": {"type": "string", "minLength": 1},
     "allowed_uses": {"type": "array", "items": {"type": "string"}},
     "prohibited_uses": {"type": "array", "items": {"type": "string"}},
-    "derivative_allowed": {"type": "boolean"},
+    "derivative_allowed": {"type": ["boolean", "string"], "enum": [true, false, "unknown"]},
     "commercial_allowed": {"type": "boolean"},
     "credit_text": {"type": "string"},
     "consent_evidence_ref": {"type": "string"},
@@ -27,7 +27,21 @@
     "disclosure_policy": {"type": "string"},
     "voice_impersonation_guard": {"type": "array", "items": {"type": "string"}},
     "status": {"type": "string", "enum": ["draft", "approved", "blocked", "expired"]},
-    "notes": {"type": "string"}
+    "notes": {"type": "string"},
+    "purchase_status": {"type": "string"},
+    "confirmed_date": {"type": "string"},
+    "price_jpy": {"type": "integer", "minimum": 0},
+    "credit_required": {"type": ["boolean", "string"], "enum": [true, false, "unknown"]},
+    "credit_placement": {"type": "string"},
+    "redistribution_allowed": {"type": ["boolean", "string"], "enum": [true, false, "unknown"]},
+    "modification_allowed": {"type": ["boolean", "string"], "enum": [true, false, "unknown"]},
+    "modification_conditions": {"type": "string"},
+    "ai_training": {"type": ["boolean", "string"], "enum": [true, false, "unknown"]},
+    "exclusive": {"type": ["boolean", "string"], "enum": [true, false, "unknown"]},
+    "platforms": {"type": "array", "items": {"type": "string"}},
+    "cubism_version": {"type": "string"},
+    "vrm_version": {"type": "string"},
+    "author_confirmation_items": {"type": "array", "items": {"type": "string"}}
   },
   "additionalProperties": false
 }

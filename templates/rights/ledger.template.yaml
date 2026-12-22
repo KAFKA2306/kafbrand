@@ -18,3 +18,17 @@ entries:
     voice_impersonation_guard: [] # 禁止する実在声優名・模倣タグ
     status: draft            # draft | approved | blocked | expired
     notes: ""
+    purchase_status: "unknown" # e.g. not_purchased | purchased | unknown
+    confirmed_date: "unknown"  # YYYY-MM-DD
+    price_jpy: 0               # 税込・円。unknownはnotesへ
+    credit_required: "unknown" # true | false | unknown
+    credit_placement: "unknown" # クレジット掲載場所。不明はunknown
+    redistribution_allowed: "unknown" # true | false | unknown
+    modification_allowed: "unknown" # true | false | unknown
+    modification_conditions: "" # 改変の条件・制約
+    ai_training: "unknown"   # true | false | unknown
+    exclusive: "unknown"     # true（限定・1点もの）| false（汎用）| unknown
+    platforms: []            # e.g. [vtuber_studio, nizima_live, vrchat, vrm, vroid]
+    cubism_version: "unknown" # e.g. 5.1.00_PRO | none | unknown
+    vrm_version: "unknown"   # e.g. 0.0 | none | unknown
+    author_confirmation_items: [] # 作者への確認事項
