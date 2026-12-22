@@ -162,7 +162,7 @@ adapters/                      # ランタイム・レンダラー・配信先�
 
 - **`canon/distribution.yaml`**: `release_channel, booth_shop_id/product_id, price_jpy, version/changelog, package_files[{name,sha256}], supported_unity, vrc_sdk_version, vpm_dependencies[{id,version,license}], supported_platforms, compat_matrix, setup_steps, support_contact, refund_policy, legal_jurisdiction`。
 - 商品同梱の README/TERMS/CREDITS は `rights/ledger` から生成し、BOOTHページと二重管理しない。AI学習可否・改変・再配布・商用・クレジット位置を明記する。
-- `rights/ledger` には rights_holder, license_name/version/url, license_tag, commercial_use, modification_allowed, redistribution_allowed, derivative_allowed, platforms, territory, expiry, credit_required/text/placement, evidence_path/hash, source_asset_sha256, ai_generated, approval_status を持たせる。
+- `rights/ledger` schema（`schemas/rights-ledger.schema.json`）の項目に合わせる。必須: `asset_id, domain, rights_holder, license_type, allowed_uses, derivative_allowed, commercial_allowed, status`。任意: `source_url, prohibited_uses, credit_text, credit_required, credit_placement, consent_evidence_ref, valid_from, valid_until, disclosure_policy, voice_impersonation_guard, notes`。購入前調査用の構造化項目: `purchase_status, confirmed_date, price_jpy, redistribution_allowed, modification_allowed, modification_conditions, ai_training, exclusive, platforms, cubism_version, vrm_version, author_confirmation_items`。未記載・不明は `"unknown"`。`license_name` は `license_type`、商用可否は `commercial_allowed` を使う。`license_version/url, territory, evidence_hash, source_asset_sha256, ai_generated, approval_status` は現schema外のため当面 `notes` / `consent_evidence_ref` に記録し、必要になったらschema拡張する。既製キットの調査例は `rights/kit-ledger-proposals-v0.yaml`。
 - 既製 Live2D/VRM キットは再配布禁止・AI学習禁止が一般的なため正本素材にせず、既製アバター/比較用としてのみ台帳管理する。
 
 ## 9. 制作フェーズ

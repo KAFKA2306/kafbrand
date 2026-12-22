@@ -2,19 +2,123 @@
 schema_version: "0.1"
 status: draft
 release_channel: ""            # booth | vrcchat | youtube | other
+boundary_notes: "supported_platforms は用途混在を避けるため vrc_av_platforms と distribution_platforms に分離"
+
+# --- sales / legal ---
+seller_name: ""
+credit_name: ""
+shop_url: ""
+support_url: ""
+contact: ""
+terms_url: ""
+terms_version: ""
+privacy_policy_url: ""
+tokushoho: {}                  # 特定商取引法表記: seller_name, address, contact, price, payment_methods, delivery_timing, return_policy
+legal_jurisdiction: ""
+refund_policy: ""
+
+# --- price / version ---
 booth_shop_id: ""
 product_id: ""
+currency: "JPY"
+tax_included: true
 price_jpy: null
+sale_type: ""                  # download | limited | exclusive
+sale_start: ""
+sale_end: ""
+stock: null
+release_date: ""
 version: ""
+update_policy: ""
+previous_version_availability: ""
 changelog: []
-package_files: []              # [{name, sha256}]
+changelog_url: ""
+
+# --- package / provenance ---
+package_files: []              # [{name, sha256, size_bytes, role}]
+checksums_path: ""
+sbom_path: ""
+third_party_licenses_path: ""
+credits_path: ""
+signature_status: {}           # {signed, certificate, timestamp}
+build_provenance_url: ""
+source_commit: ""
+ci_run_url: ""
+
+# --- environment / dependencies ---
 supported_unity: ""
+supported_os: []
+min_requirements: {}           # {cpu, ram_gb, gpu, vram_gb, disk_gb}
 vrc_sdk_version: ""
-vpm_dependencies: []           # [{id, version, license}]
-supported_platforms: []        # pc | quest | web | live2d | vrm
+vrc_av_platforms: []           # windows | quest | ios
+distribution_platforms: []     # pc | quest | web | live2d | vrm
+vpm_dependencies: []           # [{id, version, license, repo_id, source_url, optional, bundled_or_user_install}]
+third_party_dependencies: []   # shaders, fonts, tools: [{name, version, license, url}]
+package_import_order: []
+
+# --- compatibility / QA ---
+supported_avatars: []          # [{name, product_id, version, tested}]
+supported_outfits: []
+test_status: ""                # tested | untested | known_issues
+performance_rank_pc: ""
+performance_rank_quest: ""
+polycount: null
+material_slots: null
+texture_size: ""
+bones: null
+physbone_count: null
+blendshapes: null
+face_emo_version: ""
+face_emo_optional: true
+quest_supported: false
+tested_environment: ""
 compat_matrix: {}
+known_issues: []
+feature_guarantee: {}          # {guaranteed, experimental, unsupported}
+
+# --- setup / support ---
 setup_steps: []
+faq: []
 support_contact: ""
-refund_policy: ""
-legal_jurisdiction: ""
+support_sla: ""
+
+# --- listing ---
+title_ja: ""
+title_en: ""
+description_ja: ""
+description_en: ""
+tags: []
+category: ""
+media: []                      # [{path, type, order, alt}]
+trailer_url: ""
+demo_url: ""
+content_warnings: []
+age_rating: ""
+
+# --- rights / credits / disclosure ---
+rights_ledger_asset_ids: []
+credits_generated_from_ledger: true
+third_party_notices: []
+license_terms_url: ""
+license_terms_version: ""
+ai_disclosure: ""
+voice_credit: ""
+voice_terms_url: ""
+redistribution_allowed: "unknown"
+modification_allowed: "unknown"
+derivative_allowed: "unknown"
+ai_training: "unknown"
+credit_placement: ""
+credit_rules: ""
+
+# --- VRChat / CAU ---
+avatar_upload:
+  platforms: []                # windows | quest | ios
+  default_visibility: "private"
+  blueprint_id_handling: "on_update_keep"
+  content_warnings: []
+  avatar_name: ""
+  description: ""
+  tags: []
+
 notes: ""
