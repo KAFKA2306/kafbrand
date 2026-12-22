@@ -158,7 +158,7 @@ adapters/                      # ランタイム・レンダラー・配信先�
 
 - **Phase 0: Inventory & Rights** — 既存アセット、参考声・声優、許諾状況の棚卸し。未登録素材は使わない。共通出力列: `asset_id, repo_or_path, owner_bot, format, license_status, quality_note, decision(reuse|modify|rebuild|drop), blocker`
 - **Phase 1: Canon Core** — identity / world / persona / voice direction / visual direction / brand / cast / 権利台帳を**1枚の Canon Core ボード**にまとめてオーナー承認（個別確認を乱発しない）
-- **Phase 2: Pilot Dataset（最初の公開パイロット）** — 公開実績のある「秒算マネー」1本（またはOP/ED）に、canon の発音辞書・声方向性・2Dキャラ（参照/表情数点）を当てる。音声100文・2Dラフ・ブランドコピー20本を小さく試し、既存比の再生/保持率/制作時間で効果を見る。**3D/VRMとLive2Dを同時に作り込まない**。3D/VRM・Live2D本格リグ・声学習は、配信/VRChat/グッズ等の需要シグナルが出たら1つずつ着手する
+- **Phase 2: Pilot Dataset（最初の公開パイロット）** — P0: 夜話アーカイブの既存固定キャスト1名（例: 月島なお）の2D表情・サムネと声の正本を刷新し、他2名を対照に既存の日次公開で14〜28日検証する（参照WAV/ビジュアルの権利確認を前提）。並行して秒算マネーのブランド・発音辞書を正本化（低コスト）。P1: KaihenFactory/Siroino向け3D/VRM 1体。P2: Live2Dは2D正本確定後、配信/トラッキングの具体企画が出たら着手。**3D/VRMとLive2Dを同時に作り込まない**。音声100文・2Dラフ・ブランドコピー20本を小さく試し、既存比の再生/保持率/制作時間・ブラインド試聴で判断する（統計的検出力が低い間は1指標で自動却下しない）
 - **Phase 3: v1 Production** — 需要シグナル後: 音声500–1,000文、2D正本、3D/VRM 1体、Live2D 1体、表情/モーション、公開用パッケージと評価レポート。全用途・全bot共通基盤は維持しつつ、制作は段階的に展開する
 
 ## 9. 自動検証ゲート（0 token 目標）
