@@ -1,0 +1,20 @@
+# Copy to canon/distribution.yaml after approval. Public-safe metadata only.
+schema_version: "0.1"
+status: draft
+release_channel: ""            # booth | vrcchat | youtube | other
+booth_shop_id: ""
+product_id: ""
+price_jpy: null
+version: ""
+changelog: []
+package_files: []              # [{name, sha256}]
+supported_unity: ""
+vrc_sdk_version: ""
+vpm_dependencies: []           # [{id, version, license}]
+supported_platforms: []        # pc | quest | web | live2d | vrm
+compat_matrix: {}
+setup_steps: []
+support_contact: ""
+refund_policy: ""
+legal_jurisdiction: ""
+notes: ""

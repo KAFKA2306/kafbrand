@@ -32,6 +32,7 @@ canon/
   expression-viseme-map.yaml
   pronunciation.tsv           # 読み正本: 表示テキスト / 読みテキスト / 品詞・メモ
   cast.yaml                   # 看板キャラと共有キャスト、bot/用途への配役
+  distribution.yaml           # 配布・出品メタデータ（BOOTH/VRChat/価格/VPM依存/対応表/返金/準拠法）
   bots/<bot_id>.yaml          # 役割・参照する persona/voice/visual・既定アバター・使える用途
   uses/<use_id>.yaml          # 出力先（web/Live2D/VRM/VRChat/Warudo/動画等）・対話形態・遅延目標
 rights/
@@ -144,6 +145,7 @@ adapters/                      # ランタイム・レンダラー・配信先�
 
 - `UtteranceEvent` を TTS/ASR 出力から生成し、3D（BlendShape）と Live2D（パラメータ）が同じイベントを消費する
 - 評価: リップシンクずれ 80 ms 未満を目標、表情切替の破綻なし、長時間発話でドリフトなし
+- プラットフォーム別マッピング: `expression-viseme-map` に VRChat viseme名、FXパラメータ/Animator、BlendShape名 + renderer path、Face Emoモード、Live2D Params、VRM BlendShape、SDK版、fallback を持たせる。
 - 結合スモーク評価（`evals/integration/`）: 同一の10–15秒シナリオ（挨拶・説明・驚き・お断り）を「テキスト→TTS→音素/口形→Live2D/VRM」まで通す固定評価。声と顔の年齢感ズレ、性格と抑揚ズレ、リップシンク破綻を早期検出する。
 
 ## 7. 全用途・全bot 共通基盤（横断）
@@ -154,14 +156,21 @@ adapters/                      # ランタイム・レンダラー・配信先�
 - **アダプタ**: ランタイム（AITuberKit / Open-LLM-VTuber等の外部キットを含む）、レンダラー（Live2D/VRM/VRChat/Warudo）、トランスポート（ローカルHTTP/WS、YouTubeコメント、音声入出力）を交換可能にする。外部キットの独自形式を正本にしない。
 - **受け入れ**: 1つの正本変更が全bot・全用途のアダプタへ伝播すること、1つのbotプロファイルを複数用途で同時に動かせること、外部キットを外しても正本・データ・評価が残ること。
 
-## 8. 制作フェーズ
+## 8. 配布・VRChat/BOOTH展開（横断）
+
+- **`canon/distribution.yaml`**: `release_channel, booth_shop_id/product_id, price_jpy, version/changelog, package_files[{name,sha256}], supported_unity, vrc_sdk_version, vpm_dependencies[{id,version,license}], supported_platforms, compat_matrix, setup_steps, support_contact, refund_policy, legal_jurisdiction`。
+- 商品同梱の README/TERMS/CREDITS は `rights/ledger` から生成し、BOOTHページと二重管理しない。AI学習可否・改変・再配布・商用・クレジット位置を明記する。
+- `rights/ledger` には rights_holder, license_name/version/url, license_tag, commercial_use, modification_allowed, redistribution_allowed, derivative_allowed, platforms, territory, expiry, credit_required/text/placement, evidence_path/hash, source_asset_sha256, ai_generated, approval_status を持たせる。
+- 既製 Live2D/VRM キットは再配布禁止・AI学習禁止が一般的なため正本素材にせず、既製アバター/比較用としてのみ台帳管理する。
+
+## 9. 制作フェーズ
 
 - **Phase 0: Inventory & Rights** — 既存アセット、参考声・声優、許諾状況の棚卸し。未登録素材は使わない。共通出力列: `asset_id, repo_or_path, owner_bot, format, license_status, quality_note, decision(reuse|modify|rebuild|drop), blocker`
 - **Phase 1: Canon Core** — identity / world / persona / voice direction / visual direction / brand / cast / 権利台帳を**1枚の Canon Core ボード**にまとめてオーナー承認（個別確認を乱発しない）
 - **Phase 2: Pilot Dataset（最初の公開パイロット）** — P0: 夜話アーカイブの既存固定キャスト1名（例: 月島なお）の2D表情・サムネと声の正本を刷新し、他2名を対照に既存の日次公開で14〜28日検証する（参照WAV/ビジュアルの権利確認を前提）。並行して秒算マネーのブランド・発音辞書を正本化（低コスト）。P1: KaihenFactory/Siroino向け3D/VRM 1体。P2: Live2Dは2D正本確定後、配信/トラッキングの具体企画が出たら着手。**3D/VRMとLive2Dを同時に作り込まない**。音声100文・2Dラフ・ブランドコピー20本を小さく試し、既存比の再生/保持率/制作時間・ブラインド試聴で判断する（統計的検出力が低い間は1指標で自動却下しない）
 - **Phase 3: v1 Production** — 需要シグナル後: 音声500–1,000文、2D正本、3D/VRM 1体、Live2D 1体、表情/モーション、公開用パッケージと評価レポート。全用途・全bot共通基盤は維持しつつ、制作は段階的に展開する
 
-## 9. 自動検証ゲート（0 token 目標）
+## 10. 自動検証ゲート（0 token 目標）
 
 - `validate_manifest`: 必須項目、重複ID、sha256、split混入、`local_only`の公開混入
 - `validate_rights`: 台帳未登録、期限切れ、クレジット必須の混入
