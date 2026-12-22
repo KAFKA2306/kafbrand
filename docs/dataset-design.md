@@ -121,7 +121,8 @@ adapters/                      # ランタイム・レンダラー・配信先�
 ## 3. キャラクター 2D・ビジュアル
 
 - 参照ボード: 正面/横/背面、顔アップ、髪、目、手、衣装、小物、シルエット、カラーパレット（HEX）、線幅/塗り/影、モチーフ
-- 表情シート: neutral / joy / smile / anger / sad / surprise / shy / thinking / sleepy / troubled
+- オーナー公式配色（`docs/color-system.md`）: 主役=ラムネ水色 `#A8DDF4`、好み=パステルカラー、基本=白×主役色で明るく爽やか、サブ=白/シルバー/淡ラベンダー/淡ラムネ系。濃い背景・夜トーンとの折り合いは用途別アダプタで調整し、正本色は変えない
+- 表情シート: neutral / joy / smile / anger / sad / surprise / shy / thinking / sleepy / troubled。オーナー要件「明るく強く大きな口」を口形・表情差分の検証項目に含める
 - 衣装: 通常、配信用、季節/コラボ用のトグル差分。Layered PSD と 3D で同名規約
 - 来歴: checkpoint/LoRA ハッシュ、seed、prompt/negative、ControlNet/参照画像、ComfyUI workflow版、人手修正、採用/却下理由、利用可否
 

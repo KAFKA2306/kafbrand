@@ -2,12 +2,13 @@ schema_version: "0.1"
 status: draft
 height_impression: ""
 silhouette: []
-palette:
-  primary: ""
-  secondary: ""
+palette:                      # owner color system (docs/color-system.md): 主役 #A8DDF4 + 白 + パステル
+  primary: ""                 # e.g. "#A8DDF4" (ramune light blue)
+  secondary: ""               # e.g. white / silver / light lavender / light ramune
   accent: ""
   neutral: ""
   background: ""
+expression_requirements: []    # owner: 明るく強く大きな口 (bright, strong, large mouth)
 motifs: []
 line_and_shading: ""
 eye_design: ""
