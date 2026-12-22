@@ -1,0 +1,165 @@
+schema_version: "0.1"
+status: draft
+entries:
+  - asset_id: "kit_live2d_amakawa_2025_001"
+    domain: live2d
+    source_url: "https://shizukiamakawa.booth.pm/items/7155406"
+    rights_holder: "天川支月 (Shizuki Amakawa)"
+    license_type: "proprietary (BOOTH product terms)"
+    allowed_uses:
+      - commercial_use
+      - streaming
+      - video
+      - vtuber_activity
+      - personal_use
+    prohibited_uses:
+      - redistribution
+      - resale
+      - transfer
+      - self_claim
+      - ai_training
+      - political_religious_violent_discriminatory_use
+    derivative_allowed: false
+    commercial_allowed: true
+    credit_text: "Art&Rig 天川支月（Shizuki Amakawa）または XID: @shizukiamakawa_"
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: ""
+    voice_impersonation_guard: []
+    status: draft
+    notes: "price_jpy=25000, confirmed_date=2026-12-23, purchase_status=not_purchased, commercial_scope=allowed, credit_required=true, credit_format=X_profile_Art&Rig_天川支月（Shizuki Amakawa）_or_XID_@shizukiamakawa_, modification=no_explicit_permission_custom_requires_author_consultation, self_claim=prohibited, redistribution=prohibited, resale=prohibited, transfer=prohibited, ai_use=prohibited, genre_restrictions=political_religious_discriminatory_violent, platform=VTube Studio (PC version), cubism_version=not_listed, vrm=not_included, scope=generic_multiple_users_allowed, multi_bot_derivation=not_allowed"
+  - asset_id: "kit_live2d_madoguchi_taro_001"
+    domain: live2d
+    source_url: "https://nizima.com/Item/DetailItem/86703"
+    rights_holder: "むーぶろ@Live2D Rigger"
+    license_type: "proprietary (nizima item license)"
+    allowed_uses:
+      - commercial_use
+      - personal_use
+      - corporate_use
+      - streaming
+      - video
+      - vtuber_activity
+      - modification
+    prohibited_uses:
+      - sale
+      - transfer
+      - redistribution
+      - self_claim
+      - public_order_violation
+      - defamation
+      - religious_activity
+    derivative_allowed: true
+    commercial_allowed: true
+    credit_text: ""
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: ""
+    voice_impersonation_guard: []
+    status: draft
+    notes: "price_jpy=7500, confirmed_date=2026-12-23, purchase_status=not_purchased, commercial_scope=individual_and_corporate, credit_required=false, usage_report_required=false, modification=texture_direct_edit_color_shape_allowed, sale=prohibited, transfer=prohibited, redistribution=prohibited, self_claim=prohibited, public_order_and_defamation_and_religious_activity=prohibited, platform=VTube Studio,nizima LIVE, cubism_version=not_listed, vrm=not_included, scope=generic_no_quantity_limit, ai_training=unspecified, multi_bot_private_use=unspecified"
+  - asset_id: "kit_live2d_fugi_tora_001"
+    domain: live2d
+    source_url: "https://nizima.com/Item/DetailItem/129649"
+    rights_holder: "ふぎ"
+    license_type: "proprietary (nizima 限定1点)"
+    allowed_uses:
+      - commercial_use
+      - personal_use
+      - streaming
+      - video
+      - vtuber_activity
+      - customization_color_change
+      - modification
+      - original_name_worldview_setting
+    prohibited_uses:
+      - sale_of_live2d_model_files
+      - distribution_of_live2d_model_files
+      - self_claim
+      - transfer
+    derivative_allowed: true
+    commercial_allowed: true
+    credit_text: ""
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: ""
+    voice_impersonation_guard: []
+    status: draft
+    notes: "price_jpy=59850, list_price_jpy=79800, discount=25_percent_off_sale_at_survey, confirmed_date=2026-12-23, purchase_status=not_purchased, commercial_scope=allowed_no_royalty, royalty=none, credit_required=false_optional, customization=color_change_and_name_worldview_setting_allowed, sale_or_distribution_of_live2d_model_files_cmo3_moc3=prohibited, self_claim=prohibited, transfer=prohibited, cubism_version=Cubism 5.1.00 PRO, platform=VTubeStudio_verified_with_settings_and_setup_txt, vrm=not_included, scope=limited_one_of_one_remaining_1_of_1_single_purchaser, ai_training=unspecified, multi_bot_derivation=unspecified"
+  - asset_id: "kit_model3d_nyuu_001"
+    domain: model_3d
+    source_url: "https://vrc-booth.com/ja/product/7379176"
+    rights_holder: "おおかず製作所"
+    license_type: "proprietary (BOOTH individual license)"
+    allowed_uses:
+      - commercial_use
+      - vtuber_monetization
+      - game_use
+      - animation_use
+      - vrchat_use
+      - publication_use
+      - electronic_publication_use
+      - goods_use
+      - modification
+      - derivative_work
+      - third_party_commission_edit
+      - part_extraction_for_own_avatar
+      - use_with_other_shop_textures_items
+    prohibited_uses:
+      - redistribution
+      - resale
+      - transfer
+      - use_by_non_purchaser
+      - third_party_sale_of_extracted_parts
+      - third_party_transfer_of_extracted_parts
+      - r18g
+      - nft
+      - religious_activity
+      - antisocial_activity
+    derivative_allowed: true
+    commercial_allowed: true
+    credit_text: "おかず製作所 https://x.com/Okazu_324（任意）"
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: ""
+    voice_impersonation_guard: []
+    status: draft
+    notes: "price_jpy=2000, confirmed_date=2026-12-23, purchase_status=not_purchased, commercial_scope=vtuber_monetization_games_animation_vrchat_publications_electronic_publications_goods, modification=blender_unity_allowed, third_party_commission=allowed_if_contractor_is_purchaser_and_user, part_extraction_for_own_avatar=allowed, other_shop_textures_items=allowed, credit_required=false_optional, redistribution_resale_transfer=prohibited, use_by_non_purchaser=prohibited, third_party_sale_or_transfer_of_extracted_parts=prohibited, r18=allowed_with_all_ages_segregation, r18g_nft_religious_antisocial=prohibited, formats=VRChat_unitypackage,VRM,VRoid,cluster_adjusted_VRM, lipsync=configured, eye_tracking=configured, blend_shapes=52, polygons=69210, physbones=12, shader=lilToon 2.1.10, body_type=Medium, platform=PC_only, quest_supported=false, vrm_version=not_listed, ai_training=unspecified, scope=generic"
+  - asset_id: "kit_model3d_heroine_classic_001"
+    domain: model_3d
+    source_url: "https://benee-avatar.booth.pm/items/9082517"
+    rights_holder: "benee (benee-avatar)"
+    license_type: "proprietary (BOOTH individual license; 詳細は同梱README)"
+    allowed_uses:
+      - personal_use
+      - commercial_use
+      - individual_monetization
+      - corporate_monetization
+      - streaming
+      - video
+      - personal_modification
+    prohibited_uses:
+      - redistribution
+      - resale
+      - sharing
+      - ai_training
+      - sexual_expression
+      - violent_expression
+      - political_expression
+      - religious_expression
+      - discriminatory_expression
+      - multi_bot_derivation
+    derivative_allowed: false
+    commercial_allowed: true
+    credit_text: ""
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: ""
+    voice_impersonation_guard: []
+    status: draft
+    notes: "price_jpy=3000, confirmed_date=2026-12-23, purchase_status=not_purchased, use_as_purchaser_own_avatar=allowed, commercial_scope=individual_and_corporate_monetization_streaming_video, modification=personal_use_only_allowed, derivative_allowed_note=only_within_personal_use_scope, credit_required=unspecified_page_readme_check_required, redistribution_resale_sharing=prohibited, sexual_violent_political_religious_discriminatory=prohibited, ai_training=prohibited, vrm_version=0.0, skirt_colors=3, expressions=30, lipsync=aiueo, blink=supported, vrchat_unity_setup=not_included, supported_vrm_apps=VSeeFace,Warudo,cluster,Virtual Cast,VRoid Hub, polygons=approx_63000, scope=unspecified, multi_bot_derivation=not_allowed"
