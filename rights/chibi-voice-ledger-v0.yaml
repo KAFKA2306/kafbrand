@@ -1,0 +1,362 @@
+# chibi-voice 権利台帳 v0（案 → approved）
+# 対象: chibi-tts-torano モデル、固定文言WAV cue_1..5、同梱ドキュメント、上流ライセンス/帰属物
+# 検証: 各 entry を schemas/rights-ledger.schema.json に適合させる。
+# 注意: パスはプレースホルダ表記。ローカル絶対パスは記載しない。
+#       license_tag / sha256 / size_bytes / 来歴詳細は既存の notes に明記する（schema拡張なし）。
+schema_version: "0.1"
+status: approved
+entries:
+  - asset_id: "asset_chibi_tts_torano_model_001"
+    domain: voice
+    source_url: "https://huggingface.co/tlano/chibi-tts-torano"
+    rights_holder: "tlano (ToraSpeech / tlano-z)"
+    license_type: "Apache-2.0"
+    allowed_uses:
+      - distribution
+      - bundling
+      - inference
+      - commercial_use
+      - modification
+    prohibited_uses:
+      - use_without_license_and_notice
+    derivative_allowed: true
+    commercial_allowed: true
+    credit_text: "chibi-tts-torano (Apache-2.0) / ToraSpeech Copyright 2026 tlano-z / simulacra-inc/chibi-tts (Apache-2.0) / synthetic reference from Irodori-TTS v4.1-Small (MIT)"
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: "AI生成音声の来歴・開示は generated-audio-provenance に記録"
+    voice_impersonation_guard: []
+    status: approved
+    notes: 'license_tag=Apache-2.0; sha256=d3b1a888dfb7b657b4a21ac5347bb354b71115e42d79e942acfc59b64a3a282f; size_bytes=18149356; path=<LOCAL_CHIBI_VOICE>/ToraSpeech/models/tts/chibi-tts-torano/model.safetensors; config_sha256=ad157f1bb3e469e5a27dc7c89526e6a927400bd8b17f86bed63ef5e223ae9ecd; config_size_bytes=3578; config_path=<LOCAL_CHIBI_VOICE>/ToraSpeech/models/tts/chibi-tts-torano/config.json; upstream確認日2026-12-23; 上流HF repo sha 1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0; version=0.1.0; step=113000; config source commit=862e58717ac5bc9373e6dd9b2f7b6172d6d095bf; NOTICEなし; canonical LICENSE 11341 bytes (sha256 36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8); price_jpy=0 (no purchase fee)'
+    purchase_status: "not_applicable"
+    confirmed_date: "2026-12-23"
+    price_jpy: 0
+    credit_required: true
+    credit_placement: "CREDITS/NOTICE同梱"
+    redistribution_allowed: true
+    modification_allowed: true
+    modification_conditions: "Apache-2.0の条件（LICENSE同梱・帰属/NOTICE保持・改変明記）を守る"
+    ai_training: "unknown"
+    exclusive: false
+    platforms:
+      - pc
+      - web
+    author_confirmation_items:
+      - "SilentCipher透かし残存の未検証"
+      - "AI学習可否"
+
+  - asset_id: "asset_chibi_tts_torano_cue_001"
+    domain: voice
+    source_url: "generated://chibi-tts-torano"
+    rights_holder: "KaihenFactory project (generated output)"
+    license_type: "project-generated-output (model: Apache-2.0)"
+    allowed_uses:
+      - commercial_use
+      - distribution
+      - modification
+      - derivative
+      - streaming
+      - video
+      - vrcchat
+      - live2d
+      - vrm
+      - web
+    prohibited_uses: []
+    derivative_allowed: true
+    commercial_allowed: true
+    credit_text: "Generated with chibi-tts-torano (Apache-2.0)"
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: "AI合成音声（chibi-tts-torano / voice torano / seed 42）であることを来歴・クレジットで開示"
+    voice_impersonation_guard: []
+    status: approved
+    notes: 'license_tag=project-generated-output; sha256=2a4ac97ae67034331c1fe61d3bf4d303c65b699a575372531f94a4d23a465485; size_bytes=120876; audio_sec=2.517; sample_rate=24000; text=衣装の試着が完了しました。; seed=42; model_version=0.1.0; generated_at=2026-12-23; watermark_declared="none_stated_for_chibi_tts_torano_outputs (teacher Irodori-TTS official output carries SilentCipher)"; path=<TEMP_AUDIO_DIR>/cue_1.wav; tts_json=<TEMP_AUDIO_DIR>/tts_1.json; price_jpy=0 (no purchase fee)'
+    purchase_status: "not_applicable"
+    confirmed_date: "2026-12-23"
+    price_jpy: 0
+    credit_required: false
+    credit_placement: "任意表記（商品ページ・同梱CREDITS）"
+    redistribution_allowed: true
+    modification_allowed: true
+    modification_conditions: ""
+    ai_training: "unknown"
+    exclusive: false
+    platforms:
+      - pc
+      - web
+      - vrcchat
+      - live2d
+      - vrm
+      - video
+    author_confirmation_items:
+      - "SilentCipher透かし残存の未検証"
+      - "AI学習可否"
+
+  - asset_id: "asset_chibi_tts_torano_cue_002"
+    domain: voice
+    source_url: "generated://chibi-tts-torano"
+    rights_holder: "KaihenFactory project (generated output)"
+    license_type: "project-generated-output (model: Apache-2.0)"
+    allowed_uses:
+      - commercial_use
+      - distribution
+      - modification
+      - derivative
+      - streaming
+      - video
+      - vrcchat
+      - live2d
+      - vrm
+      - web
+    prohibited_uses: []
+    derivative_allowed: true
+    commercial_allowed: true
+    credit_text: "Generated with chibi-tts-torano (Apache-2.0)"
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: "AI合成音声（chibi-tts-torano / voice torano / seed 42）であることを来歴・クレジットで開示"
+    voice_impersonation_guard: []
+    status: approved
+    notes: 'license_tag=project-generated-output; sha256=d8ee763d455b27122919246e800cd8c8cdfb449ded01ddae22be13d460fd8862; size_bytes=197676; audio_sec=4.117; sample_rate=24000; text=試着に失敗しました。もう一度お試しください。; seed=42; model_version=0.1.0; generated_at=2026-12-23; watermark_declared="none_stated_for_chibi_tts_torano_outputs (teacher Irodori-TTS official output carries SilentCipher)"; path=<TEMP_AUDIO_DIR>/cue_2.wav; tts_json=<TEMP_AUDIO_DIR>/tts_2.json; price_jpy=0 (no purchase fee)'
+    purchase_status: "not_applicable"
+    confirmed_date: "2026-12-23"
+    price_jpy: 0
+    credit_required: false
+    credit_placement: "任意表記（商品ページ・同梱CREDITS）"
+    redistribution_allowed: true
+    modification_allowed: true
+    modification_conditions: ""
+    ai_training: "unknown"
+    exclusive: false
+    platforms:
+      - pc
+      - web
+      - vrcchat
+      - live2d
+      - vrm
+      - video
+    author_confirmation_items:
+      - "SilentCipher透かし残存の未検証"
+      - "AI学習可否"
+
+  - asset_id: "asset_chibi_tts_torano_cue_003"
+    domain: voice
+    source_url: "generated://chibi-tts-torano"
+    rights_holder: "KaihenFactory project (generated output)"
+    license_type: "project-generated-output (model: Apache-2.0)"
+    allowed_uses:
+      - commercial_use
+      - distribution
+      - modification
+      - derivative
+      - streaming
+      - video
+      - vrcchat
+      - live2d
+      - vrm
+      - web
+    prohibited_uses: []
+    derivative_allowed: true
+    commercial_allowed: true
+    credit_text: "Generated with chibi-tts-torano (Apache-2.0)"
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: "AI合成音声（chibi-tts-torano / voice torano / seed 42）であることを来歴・クレジットで開示"
+    voice_impersonation_guard: []
+    status: approved
+    notes: 'license_tag=project-generated-output; sha256=3d4a7b6120f22b8f024585162fca8fd8e8a69aa8ed447e913e59a380aba5f312; size_bytes=218668; audio_sec=4.555; sample_rate=24000; text=再診断が必要です。画面の案内に従ってください。; seed=42; model_version=0.1.0; generated_at=2026-12-23; watermark_declared="none_stated_for_chibi_tts_torano_outputs (teacher Irodori-TTS official output carries SilentCipher)"; path=<TEMP_AUDIO_DIR>/cue_3.wav; tts_json=<TEMP_AUDIO_DIR>/tts_3.json; price_jpy=0 (no purchase fee)'
+    purchase_status: "not_applicable"
+    confirmed_date: "2026-12-23"
+    price_jpy: 0
+    credit_required: false
+    credit_placement: "任意表記（商品ページ・同梱CREDITS）"
+    redistribution_allowed: true
+    modification_allowed: true
+    modification_conditions: ""
+    ai_training: "unknown"
+    exclusive: false
+    platforms:
+      - pc
+      - web
+      - vrcchat
+      - live2d
+      - vrm
+      - video
+    author_confirmation_items:
+      - "SilentCipher透かし残存の未検証"
+      - "AI学習可否"
+
+  - asset_id: "asset_chibi_tts_torano_cue_004"
+    domain: voice
+    source_url: "generated://chibi-tts-torano"
+    rights_holder: "KaihenFactory project (generated output)"
+    license_type: "project-generated-output (model: Apache-2.0)"
+    allowed_uses:
+      - commercial_use
+      - distribution
+      - modification
+      - derivative
+      - streaming
+      - video
+      - vrcchat
+      - live2d
+      - vrm
+      - web
+    prohibited_uses: []
+    derivative_allowed: true
+    commercial_allowed: true
+    credit_text: "Generated with chibi-tts-torano (Apache-2.0)"
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: "AI合成音声（chibi-tts-torano / voice torano / seed 42）であることを来歴・クレジットで開示"
+    voice_impersonation_guard: []
+    status: approved
+    notes: 'license_tag=project-generated-output; sha256=881faf8d645c35a431a9b39042d940672780e4862baae3c89536aa839bfe5a12; size_bytes=184364; audio_sec=3.84; sample_rate=24000; text=修復が完了しました。先へ進めます。; seed=42; model_version=0.1.0; generated_at=2026-12-23; watermark_declared="none_stated_for_chibi_tts_torano_outputs (teacher Irodori-TTS official output carries SilentCipher)"; path=<TEMP_AUDIO_DIR>/cue_4.wav; tts_json=<TEMP_AUDIO_DIR>/tts_4.json; price_jpy=0 (no purchase fee)'
+    purchase_status: "not_applicable"
+    confirmed_date: "2026-12-23"
+    price_jpy: 0
+    credit_required: false
+    credit_placement: "任意表記（商品ページ・同梱CREDITS）"
+    redistribution_allowed: true
+    modification_allowed: true
+    modification_conditions: ""
+    ai_training: "unknown"
+    exclusive: false
+    platforms:
+      - pc
+      - web
+      - vrcchat
+      - live2d
+      - vrm
+      - video
+    author_confirmation_items:
+      - "SilentCipher透かし残存の未検証"
+      - "AI学習可否"
+
+  - asset_id: "asset_chibi_tts_torano_cue_005"
+    domain: voice
+    source_url: "generated://chibi-tts-torano"
+    rights_holder: "KaihenFactory project (generated output)"
+    license_type: "project-generated-output (model: Apache-2.0)"
+    allowed_uses:
+      - commercial_use
+      - distribution
+      - modification
+      - derivative
+      - streaming
+      - video
+      - vrcchat
+      - live2d
+      - vrm
+      - web
+    prohibited_uses: []
+    derivative_allowed: true
+    commercial_allowed: true
+    credit_text: "Generated with chibi-tts-torano (Apache-2.0)"
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: "AI合成音声（chibi-tts-torano / voice torano / seed 42）であることを来歴・クレジットで開示"
+    voice_impersonation_guard: []
+    status: approved
+    notes: 'license_tag=project-generated-output; sha256=da27e8819418f2852a8efa6dedc6433616672e8033d2d9f87b233a798a2d2b4f; size_bytes=188972; audio_sec=3.936; sample_rate=24000; text=準備ができました。内容を確認してください。; seed=42; model_version=0.1.0; generated_at=2026-12-23; watermark_declared="none_stated_for_chibi_tts_torano_outputs (teacher Irodori-TTS official output carries SilentCipher)"; path=<TEMP_AUDIO_DIR>/cue_5.wav; tts_json=<TEMP_AUDIO_DIR>/tts_5.json; price_jpy=0 (no purchase fee)'
+    purchase_status: "not_applicable"
+    confirmed_date: "2026-12-23"
+    price_jpy: 0
+    credit_required: false
+    credit_placement: "任意表記（商品ページ・同梱CREDITS）"
+    redistribution_allowed: true
+    modification_allowed: true
+    modification_conditions: ""
+    ai_training: "unknown"
+    exclusive: false
+    platforms:
+      - pc
+      - web
+      - vrcchat
+      - live2d
+      - vrm
+      - video
+    author_confirmation_items:
+      - "SilentCipher透かし残存の未検証"
+      - "AI学習可否"
+
+  - asset_id: "asset_chibi_voice_docs_bundle_001"
+    domain: other
+    source_url: "https://github.com/KAFKA2306/kafbrand"
+    rights_holder: "KaihenFactory project"
+    license_type: "project-doc (public repo)"
+    allowed_uses:
+      - publication
+      - distribution
+      - bundling
+    prohibited_uses: []
+    derivative_allowed: true
+    commercial_allowed: true
+    credit_text: "KaihenFactory / KAFKA2306"
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: "AI生成音声の来歴・開示は generated-audio-provenance に記録"
+    voice_impersonation_guard: []
+    status: approved
+    notes: 'license_tag=project-doc-public; files=<REPO_ROOT>/docs/licenses/chibi-voice/BUNDLE-v0.md, <REPO_ROOT>/docs/licenses/chibi-voice/CREDITS.md, <REPO_ROOT>/docs/licenses/chibi-voice/NOTICE.md, <REPO_ROOT>/docs/licenses/chibi-voice/provenance-example.yaml, <REPO_ROOT>/docs/licenses/chibi-voice/watermark-check-v0.md, <REPO_ROOT>/templates/distribution/generated-audio-provenance.template.yaml, <REPO_ROOT>/schemas/generated-audio-provenance.schema.json; price_jpy=0 (no purchase fee)'
+    purchase_status: "not_applicable"
+    confirmed_date: "2026-12-23"
+    price_jpy: 0
+    credit_required: true
+    credit_placement: "同梱ドキュメント（CREDITS/NOTICE）"
+    redistribution_allowed: true
+    modification_allowed: true
+    modification_conditions: ""
+    ai_training: "unknown"
+    exclusive: false
+    platforms:
+      - pc
+      - web
+    author_confirmation_items: []
+
+  - asset_id: "asset_chibi_voice_third_party_license_bundle_001"
+    domain: other
+    source_url: "https://github.com/simulacra-inc/chibi-tts"
+    rights_holder: "simulacra-inc / tlano-z / tlano"
+    license_type: "Apache-2.0"
+    allowed_uses:
+      - distribution
+      - bundling
+      - redistribution
+      - modification
+      - commercial_use
+    prohibited_uses:
+      - use_without_license_and_notice
+    derivative_allowed: true
+    commercial_allowed: true
+    credit_text: "chibi-tts / chibi-tts-torano (Apache-2.0) / ToraSpeech Copyright 2026 tlano-z / simulacra-inc/chibi-tts (Apache-2.0) / synthetic reference from Irodori-TTS v4.1-Small (MIT)"
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: "AI生成音声の来歴・開示は generated-audio-provenance に記録"
+    voice_impersonation_guard: []
+    status: approved
+    notes: 'license_tag=Apache-2.0; canonical LICENSE 11341 bytes; ToraSpeech LICENSEは要約版のため上流原文併記が必要; files=<REPO_ROOT>/docs/licenses/chibi-voice/licenses/Apache-2.0.txt (sha256 36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8), <REPO_ROOT>/docs/licenses/chibi-voice/model-cards/chibi-tts-torano.md, <REPO_ROOT>/docs/licenses/chibi-voice/NOTICE.md, <LOCAL_CHIBI_VOICE>/ToraSpeech/NOTICE (sha256 9d25bd7bfa86ad8549d7058a45e116815be48a9dbefd6fa543b9ac7a9360efeb), ToraSpeech/LICENSE (要約版175行); upstream確認日2026-12-23; price_jpy=0 (no purchase fee)'
+    purchase_status: "not_applicable"
+    confirmed_date: "2026-12-23"
+    price_jpy: 0
+    credit_required: true
+    credit_placement: "CREDITS/NOTICE同梱"
+    redistribution_allowed: true
+    modification_allowed: true
+    modification_conditions: "Apache-2.0の条件（LICENSE同梱・帰属/NOTICE保持・改変明記）を守る"
+    ai_training: "unknown"
+    exclusive: false
+    platforms:
+      - pc
+      - web
+    author_confirmation_items:
+      - "ToraSpeech上流canonical LICENSE原文の併記"
+      - "chibi-yomi/chibi-asrのデータ注記レビュー（同梱は保留）"

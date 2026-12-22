@@ -1,0 +1,289 @@
+# chibi-voice 配布同梱スコープ下書き v0
+# templates/canon/distribution.template.yaml の全キーを網羅した下書き。配布・販売前のため status draft。
+# パス方針: worktree 内ドキュメントはリポジトリ相対パス、外部バイナリ/一時生成物は
+#           <LOCAL_CHIBI_VOICE> / <TEMP_AUDIO_DIR> のプレースホルダ表記。ローカル絶対パスは記載しない。
+schema_version: "0.1"
+status: draft
+release_channel: ""
+boundary_notes: "supported_platforms は用途混在を避けるため vrc_av_platforms と distribution_platforms に分離。最小同梱スコープは chibi-tts-torano モデル（model.safetensors + config.json + model card + Apache-2.0 LICENSE）+ 固定文言WAV5本（cue_1..5.wav、provenance/tts JSON 付き）+ 表示ドキュメント（CREDITS.md, NOTICE.md, BUNDLE-v0.md）。chibi-yomi / chibi-asr の同梱はデータ注記レビュー完了まで保留（chibi-yomi configの未公開合成読みデータentry、chibi-asrのno-terms/Article-30-4注記）。ToraSpeech本体は任意で、同梱時は上流canonical LICENSE原文+NOTICEを併記（現上流LICENSEは要約・言い換え版175行でcanonical 202行ではない）。chibi-runtimeは本スコープ外（必要時は別途ライセンス確認）。"
+
+# --- sales / legal ---
+seller_name: ""
+credit_name: ""
+shop_url: ""
+support_url: ""
+contact: ""
+terms_url: ""
+terms_version: ""
+privacy_policy_url: ""
+tokushoho:
+  seller_name: ""
+  address: ""
+  contact: ""
+  price: ""
+  payment_methods: ""
+  delivery_timing: ""
+  return_policy: ""
+legal_jurisdiction: ""
+refund_policy: ""
+
+# --- price / version ---
+booth_shop_id: ""
+product_id: ""
+currency: "JPY"
+tax_included: true
+price_jpy: null
+sale_type: ""
+sale_start: ""
+sale_end: ""
+stock: null
+release_date: ""
+version: ""
+update_policy: ""
+previous_version_availability: ""
+changelog: []
+changelog_url: ""
+
+# --- package / provenance ---
+package_files:
+  - name: "<LOCAL_CHIBI_VOICE>/ToraSpeech/models/tts/chibi-tts-torano/model.safetensors"
+    sha256: "d3b1a888dfb7b657b4a21ac5347bb354b71115e42d79e942acfc59b64a3a282f"
+    size_bytes: 18149356
+    role: "model-weights"
+  - name: "<LOCAL_CHIBI_VOICE>/ToraSpeech/models/tts/chibi-tts-torano/config.json"
+    sha256: "ad157f1bb3e469e5a27dc7c89526e6a927400bd8b17f86bed63ef5e223ae9ecd"
+    size_bytes: 3578
+    role: "model-config"
+  - name: "docs/licenses/chibi-voice/model-cards/chibi-tts-torano.md"
+    sha256: "0bea942c8cde62af0ee945e147f0178804521c6b3e9462e76a2c4ec7e1495344"
+    size_bytes: 3585
+    role: "model-card"
+  - name: "docs/licenses/chibi-voice/licenses/Apache-2.0.txt"
+    sha256: "36dbd4235ba07efde1f88e70f553403b04a0d964892d21afbcdb28f41bcd3bd8"
+    size_bytes: 11341
+    role: "license"
+  - name: "<TEMP_AUDIO_DIR>/cue_1.wav"
+    sha256: "2a4ac97ae67034331c1fe61d3bf4d303c65b699a575372531f94a4d23a465485"
+    size_bytes: 120876
+    role: "generated-audio"
+  - name: "<TEMP_AUDIO_DIR>/cue_2.wav"
+    sha256: "d8ee763d455b27122919246e800cd8c8cdfb449ded01ddae22be13d460fd8862"
+    size_bytes: 197676
+    role: "generated-audio"
+  - name: "<TEMP_AUDIO_DIR>/cue_3.wav"
+    sha256: "3d4a7b6120f22b8f024585162fca8fd8e8a69aa8ed447e913e59a380aba5f312"
+    size_bytes: 218668
+    role: "generated-audio"
+  - name: "<TEMP_AUDIO_DIR>/cue_4.wav"
+    sha256: "881faf8d645c35a431a9b39042d940672780e4862baae3c89536aa839bfe5a12"
+    size_bytes: 184364
+    role: "generated-audio"
+  - name: "<TEMP_AUDIO_DIR>/cue_5.wav"
+    sha256: "da27e8819418f2852a8efa6dedc6433616672e8033d2d9f87b233a798a2d2b4f"
+    size_bytes: 188972
+    role: "generated-audio"
+  - name: "<TEMP_AUDIO_DIR>/tts_1.json"
+    sha256: "fbc55d39451f9a1e66d2dae0361a48e2f0f7e6055d7d22af630a279e6cfff8b6"
+    size_bytes: 248
+    role: "generation-metadata"
+  - name: "<TEMP_AUDIO_DIR>/tts_2.json"
+    sha256: "233baf0159a7d2a9b002a9d0d19ceae7c11e5e90a6992129de558eafe5b1a125"
+    size_bytes: 247
+    role: "generation-metadata"
+  - name: "<TEMP_AUDIO_DIR>/tts_3.json"
+    sha256: "ba188299d5f415b8dcc324a1af9786736f14c9a769de8254567436657136df25"
+    size_bytes: 248
+    role: "generation-metadata"
+  - name: "<TEMP_AUDIO_DIR>/tts_4.json"
+    sha256: "74db1f09ace609b93ae07e8db5a66baa829349577a3fc43f90ba630284b3a7c6"
+    size_bytes: 245
+    role: "generation-metadata"
+  - name: "<TEMP_AUDIO_DIR>/tts_5.json"
+    sha256: "7b26939e5778995f462d842f486d2950af6d9d0cca14701b5f5c8a6d78638855"
+    size_bytes: 248
+    role: "generation-metadata"
+  - name: "docs/licenses/chibi-voice/provenance-example.yaml"
+    sha256: "02357deb6b2348fdbc5bea3689c14f9d99cd5fc5e7137239af959e768ff751b1"
+    size_bytes: 10540
+    role: "provenance"
+  - name: "docs/licenses/chibi-voice/watermark-check-v0.md"
+    sha256: "c67d449fcd8135d582a3c3013739f580a700fdf0eb32bc59126e507d94de32ff"
+    size_bytes: 6651
+    role: "watermark-verification-note"
+  - name: "docs/licenses/chibi-voice/CREDITS.md"
+    sha256: "c20c52b9e7c2467eac0f81fbd5ecb5b640ce751ea090b4a9b98bda4bd3473a23"
+    size_bytes: 4215
+    role: "credits"
+  - name: "docs/licenses/chibi-voice/NOTICE.md"
+    sha256: "5407c9e9eb84ef067c3ff319c0b296cadd86ce8543e6bbcc15aa3da07d89e5c5"
+    size_bytes: 8448
+    role: "third-party-notice"
+  - name: "docs/licenses/chibi-voice/BUNDLE-v0.md"
+    sha256: "a601e45c4d38cc8aac658590b185f3c3d3556b79b7620d22551034f965334341"
+    size_bytes: 12796
+    role: "bundle-documentation"
+checksums_path: ""
+sbom_path: ""
+third_party_licenses_path: "licenses/Apache-2.0.txt"
+credits_path: "docs/licenses/chibi-voice/CREDITS.md"
+signature_status:
+  signed: false
+  certificate: ""
+  timestamp: ""
+build_provenance_url: ""
+source_commit: ""
+ci_run_url: ""
+
+# --- environment / dependencies ---
+supported_unity: ""
+supported_os: []
+min_requirements:
+  cpu: ""
+  ram_gb: null
+  gpu: ""
+  vram_gb: null
+  disk_gb: null
+vrc_sdk_version: ""
+vrc_av_platforms: []
+distribution_platforms:
+  - pc
+  - web
+vpm_dependencies: []
+third_party_dependencies:
+  - name: "chibi-tts-torano (bundled model)"
+    version: "0.1.0 (step 113000)"
+    license: "Apache-2.0"
+    url: "https://huggingface.co/tlano/chibi-tts-torano"
+  - name: "chibi-tts (base model)"
+    version: "0.1.0 (step 110000)"
+    license: "Apache-2.0"
+    url: "https://github.com/simulacra-inc/chibi-tts"
+  - name: "Irodori-TTS v4.1-Small (teacher, not bundled)"
+    version: "v4.1-Small"
+    license: "MIT"
+    url: "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small"
+  - name: "ToraSpeech (optional; not in minimal bundle)"
+    version: "main 0da909e4e908215d016e9a59d1ab8e42f0f38a28"
+    license: "Apache-2.0 (upstream LICENSE is abridged 175 lines; canonical Apache-2.0 text + upstream LICENSE required on bundling)"
+    url: "https://github.com/tlano-z/ToraSpeech"
+  - name: "chibi-yomi (not bundled; held pending data notes review)"
+    version: "0.1.0 (step 9000)"
+    license: "Apache-2.0"
+    url: "https://github.com/simulacra-inc/chibi-yomi"
+  - name: "chibi-asr (not bundled; held pending data notes review)"
+    version: "0.1.0"
+    license: "Apache-2.0"
+    url: "https://github.com/simulacra-inc/chibi-asr"
+  - name: "chibi-runtime (out of scope; not bundled)"
+    version: "0.4.0"
+    license: "Apache-2.0"
+    url: "https://github.com/simulacra-inc/chibi-runtime"
+package_import_order:
+  - "model.safetensors"
+  - "config.json"
+  - "model-cards/chibi-tts-torano.md"
+  - "licenses/Apache-2.0.txt"
+  - "NOTICE.md"
+  - "CREDITS.md"
+  - "BUNDLE-v0.md"
+  - "cue_1.wav"
+  - "cue_2.wav"
+  - "cue_3.wav"
+  - "cue_4.wav"
+  - "cue_5.wav"
+
+# --- compatibility / QA ---
+supported_avatars: []
+supported_outfits: []
+test_status: "untested"
+performance_rank_pc: ""
+performance_rank_quest: ""
+polycount: null
+material_slots: null
+texture_size: ""
+bones: null
+physbone_count: null
+blendshapes: null
+face_emo_version: ""
+face_emo_optional: true
+quest_supported: false
+tested_environment: ""
+compat_matrix: {}
+known_issues:
+  - "chibi-yomi / chibi-asr の同梱はデータ注記レビュー完了まで保留（chibi-yomi configの未公開合成読みデータentry、chibi-asrのno-terms/Article-30-4注記）"
+  - "ToraSpeech本体は任意。同梱時は上流canonical LICENSE原文+NOTICEを併記（現上流LICENSEは要約・言い換え版175行でcanonical 202行ではない）"
+  - "chibi-runtimeは本スコープ外（必要時は別途ライセンス確認）"
+  - "SilentCipher透かし残存の未検証（デコーダ不在、RIFFメタデータのみ確認済み）"
+  - "AI学習可否は未確認（ai_training=unknown）"
+feature_guarantee:
+  guaranteed:
+    - "固定文言WAV 5本（cue_1..5.wav）の同梱（sha256一致時）"
+    - "chibi-tts-torano 0.1.0 モデル重み・config の同梱（Apache-2.0 の表示物付き）"
+  experimental:
+    - "他環境での TTS 推論再現（CPU 推論確認済みだが環境依存）"
+  unsupported:
+    - "SilentCipher 透かしの検出・非検出の保証"
+    - "chibi-yomi / chibi-asr / chibi-runtime の同梱"
+    - "ToraSpeech 本体の同梱保証"
+
+# --- setup / support ---
+setup_steps:
+  - "展開先の model.safetensors / config.json が package_files の sha256・size_bytes と一致することを確認する"
+  - "CREDITS.md / NOTICE.md / licenses/Apache-2.0.txt / model-cards/chibi-tts-torano.md を同梱物として保持する"
+  - "cue_1..5.wav は generated-audio-provenance の来歴・開示文とともに利用する"
+faq: []
+support_contact: ""
+support_sla: ""
+
+# --- listing ---
+title_ja: ""
+title_en: ""
+description_ja: ""
+description_en: ""
+tags: []
+category: ""
+media: []
+trailer_url: ""
+demo_url: ""
+content_warnings: []
+age_rating: ""
+
+# --- rights / credits / disclosure ---
+rights_ledger_asset_ids:
+  - "asset_chibi_tts_torano_model_001"
+  - "asset_chibi_tts_torano_cue_001"
+  - "asset_chibi_tts_torano_cue_002"
+  - "asset_chibi_tts_torano_cue_003"
+  - "asset_chibi_tts_torano_cue_004"
+  - "asset_chibi_tts_torano_cue_005"
+  - "asset_chibi_voice_docs_bundle_001"
+  - "asset_chibi_voice_third_party_license_bundle_001"
+credits_generated_from_ledger: true
+third_party_notices:
+  - "docs/licenses/chibi-voice/NOTICE.md"
+  - "docs/licenses/chibi-voice/licenses/Apache-2.0.txt"
+  - "docs/licenses/chibi-voice/model-cards/chibi-tts-torano.md"
+  - "ToraSpeech 同梱時: 上流 ToraSpeech/LICENSE 原文 + 上流 ToraSpeech/NOTICE 原文"
+license_terms_url: "https://www.apache.org/licenses/LICENSE-2.0"
+license_terms_version: "Apache-2.0"
+ai_disclosure: "本音声はAI音声合成（chibi-tts-torano / voice torano / seed 42）で生成した合成音声です。実在の人物の声ではありません。来歴は generated-audio-provenance に記録する。"
+voice_credit: "Generated with chibi-tts-torano (Apache-2.0) / ToraSpeech Copyright 2026 tlano-z / simulacra-inc/chibi-tts (Apache-2.0) / synthetic reference from Irodori-TTS v4.1-Small (MIT)"
+voice_terms_url: ""
+redistribution_allowed: true
+modification_allowed: true
+derivative_allowed: true
+ai_training: "unknown"
+credit_placement: "商品ページ・同梱 CREDITS.md / NOTICE.md"
+credit_rules: "Apache-2.0 の帰属・LICENSE/NOTICE 保持。生成WAVは任意で 'Generated with chibi-tts-torano (Apache-2.0)' を表記。SilentCipher 透かし検証済みとは書かない。"
+
+# --- VRChat / CAU ---
+avatar_upload:
+  platforms: []
+  default_visibility: "private"
+  blueprint_id_handling: "on_update_keep"
+  content_warnings: []
+  avatar_name: ""
+  description: ""
+  tags: []
+
+notes: "配布・販売前の同梱スコープ下書き。最小同梱スコープは chibi-tts-torano（model.safetensors + config.json + model card + canonical Apache-2.0 LICENSE）+ cue_1..5.wav（+ tts JSON / provenance）+ 表示ドキュメント（CREDITS.md, NOTICE.md, BUNDLE-v0.md, watermark-check-v0.md）。chibi-yomi / chibi-asr の同梱はデータ注記レビュー完了まで保留（chibi-yomi configの未公開合成読みデータentry、chibi-asrのno-terms/Article-30-4注記）。ToraSpeech本体は任意。同梱時は上流canonical LICENSE原文+NOTICEを併記（現上流LICENSEは要約・言い換え版175行でcanonical 202行ではない）。chibi-runtimeは本スコープ外（必要時は別途ライセンス確認）。価格・販売者・法務系・リスティング文言・media は未確定のため空欄。"
