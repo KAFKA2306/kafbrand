@@ -1,0 +1,16 @@
+# Copy to canon/bots/<bot_id>.yaml after approval. Public-safe metadata only.
+schema_version: "0.1"
+status: draft
+bot_id: ""
+display_name: ""
+role: ""
+canon_refs:
+  identity: canon/identity.yaml
+  persona: canon/persona.md
+  voice: canon/voice.yaml
+  visual: canon/visual.yaml
+enabled_uses: []          # references canon/uses/<use_id>.yaml
+default_avatar: ""        # asset_id in manifests/asset-lineage.jsonl
+allowed_actions: []
+prohibited_actions: []
+notes: ""

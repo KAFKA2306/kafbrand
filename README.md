@@ -1,6 +1,6 @@
 # kafbrand
 
-声・キャラクター・ブランド・3Dモデル・Live2Dのための**共通正本（Single Source of Truth）**。
+声・キャラクター・ブランド・3Dモデル・Live2Dのための**共通正本（Single Source of Truth）**。全用途・全botで共有し、用途ごと・botごとに派生できる共通基盤。
 
 このリポジトリには、公開可能な正本・仕様・テンプレート・検証ルールだけを置きます。
 個人の声の生録音、顔写真、同意書、未公開素材、`local_only` 指定のデータは**置きません**（非公開ストレージで別管理します）。
@@ -13,10 +13,11 @@
 
 ```text
 docs/                  共通方針・データセット設計・権利ポリシー
-templates/canon/       正本テンプレート（identity / world / persona / voice / visual / brand / viseme map）
+templates/canon/       正本テンプレート（identity / world / persona / voice / visual / brand / viseme map / bot・use profile）
 templates/rights/      権利・同意台帳テンプレート
 schemas/               JSON Schema（データセット manifest / 権利台帳 / 発話イベント）
 canon/                 承認済みの公開正本（現時点は未確定）
+adapters/              ランタイム・レンダラー・配信先の交換可能な接続定義
 datasets/              公開データセットの配置ルール（生データは置かない）
 evals/                 固定評価セットと受け入れ基準のルール
 ```
@@ -29,6 +30,7 @@ evals/                 固定評価セットと受け入れ基準のルール
 4. **Public / private split** — public repo には公開可能なものだけ。個人音声・生データ・同意書・`local_only` は非公開側に置き、公開時は派生・承認済みのみを入れる。
 5. **Evaluation first** — 作る前に固定の評価セットと合格条件を決め、テストを学習・参照から分離する。
 6. **Shared viseme/expression vocabulary** — 音素・口形・VRM BlendShape・Live2D パラメータ・モーションの表情キーを `expression-viseme-map` で対応付ける。
+7. **All uses, all bots** — 共有ブランド・世界観の上に、botプロファイル（`canon/bots/<bot_id>.yaml`）と用途プロファイル（`canon/uses/<use_id>.yaml`）を置く。外部キットは交換可能なアダプタとして扱い、特定ランタイム・単一アバターにロックインしない。
 
 ## Dataset design
 

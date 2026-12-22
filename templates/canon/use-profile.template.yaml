@@ -1,0 +1,15 @@
+# Copy to canon/uses/<use_id>.yaml after approval.
+schema_version: "0.1"
+status: draft
+use_id: ""
+description: ""
+interaction_mode: ""      # assistant | stream | vrchat | video | embedded | other
+runtime_requirements:
+  latency_target_ms: null
+  offline_required: false
+  asr_required: true
+  tts_required: true
+output_targets: []        # web_2d | live2d | vrm | vrchat | warudo | audio_only
+rights_requirements: []
+allowed_privacy: [public] # public | internal
+notes: ""

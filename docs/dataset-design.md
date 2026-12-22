@@ -6,6 +6,8 @@
 
 1つの共通正本から、声（TTS/ASR）、ペルソナ、キャラクター2D、ブランド、3D/VRM、Live2D、音声連携アニメーションを一貫して展開するためのデータセット仕様。
 
+**スコープ: 全用途・全bot** — 単一用途・単一アバターに閉じず、ローカル全botと全用途（個人用アシスタント、VRChat、配信・動画、ブランド、Web/Live2D/VRM/3Dなど）を同じ正本から展開・切替できる共通基盤を対象とする。外部キットは単一キャラ前提のものが多いため、そのまま正本にせず「共通コア＋用途別アダプタ」として評価する。
+
 ## 原則
 
 1. **Single Source of Truth** — 名前・呼び方・世界観・口調・声・色・モチーフ・発音・権利は `canon/` を正本とする。
@@ -15,6 +17,7 @@
 5. **Evaluation-first** — 作りながら基準を変えない。固定テストを学習・参照から分離する。
 6. **Deterministic gates** — スキーマ検証、ハッシュ、重複、欠損、権利タグ、分割漏れ、発音一致、レンダリングチェックは自動スクリプトで行う。
 7. **Shared viseme/expression map** — 音素、口形、VRM BlendShape、Live2D パラメータ、モーションの表情キーを共通語彙で対応付ける。
+8. **All uses, all bots** — 共有ブランド・世界観・正本の上に、botごとのプロファイル（`canon/bots/<bot_id>.yaml`）と用途ごとのプロファイル（`canon/uses/<use_id>.yaml`）を置く。特定のランタイム・単一アバターにロックインせず、TTS/ASR・アバター・レンダラー・配信先は交換可能なアダプタにする。1つの正本変更が全bot・全用途へ伝播することを受け入れ条件とする。
 
 ## 正本とマニフェスト
 
@@ -27,11 +30,14 @@ canon/
   visual.yaml
   brand.yaml
   expression-viseme-map.yaml
+  bots/<bot_id>.yaml          # 役割・参照する persona/voice/visual・既定アバター・使える用途
+  uses/<use_id>.yaml          # 出力先（web/Live2D/VRM/VRChat/Warudo/動画等）・対話形態・遅延目標
 rights/
   ledger.yaml
 datasets/<domain>/manifest.jsonl
 evals/<domain>/
 manifests/asset-lineage.jsonl
+adapters/                      # ランタイム・レンダラー・配信先の交換可能な接続定義
 ```
 
 ### アセットマニフェスト最小項目
@@ -132,14 +138,22 @@ manifests/asset-lineage.jsonl
 - `UtteranceEvent` を TTS/ASR 出力から生成し、3D（BlendShape）と Live2D（パラメータ）が同じイベントを消費する
 - 評価: リップシンクずれ 80 ms 未満を目標、表情切替の破綻なし、長時間発話でドリフトなし
 
-## 7. 制作フェーズ
+## 7. 全用途・全bot 共通基盤（横断）
+
+- **共通コア**: `canon/` 正本、権利台帳、`UtteranceEvent`、TTS/ASRバックエンド、アセットマニフェスト。
+- **botプロファイル**: `bot_id`、役割、参照する persona/voice/visual、既定アバター、有効な用途、操作・発言の境界を持つ。全botが同一人物である必要はなく、共有ブランドから派生した複数キャラクター/バリエーションを許容する。
+- **用途プロファイル**: 用途ごとに対話形態（常時アシスタント/配信/VRChat/動画/Web埋め込み）、出力先（Web 2D、Live2D、VRM、Warudo、VRChat、音声のみ）、必要な遅延・品質・権利条件を定義する。
+- **アダプタ**: ランタイム（AITuberKit / Open-LLM-VTuber等の外部キットを含む）、レンダラー（Live2D/VRM/VRChat/Warudo）、トランスポート（ローカルHTTP/WS、YouTubeコメント、音声入出力）を交換可能にする。外部キットの独自形式を正本にしない。
+- **受け入れ**: 1つの正本変更が全bot・全用途のアダプタへ伝播すること、1つのbotプロファイルを複数用途で同時に動かせること、外部キットを外しても正本・データ・評価が残ること。
+
+## 8. 制作フェーズ
 
 - **Phase 0: Inventory & Rights** — 既存アセット、参考声・声優、許諾状況の棚卸し。未登録素材は使わない
 - **Phase 1: Canon Core** — identity / world / persona / voice direction / visual direction / brand を1ページ確定（承認）
 - **Phase 2: Pilot Dataset** — 音声100文、2D参照・表情ラフ、3D既存1体の適合、Live2Dパーツ/パラメータ設計、ブランドコピー20本。自己テストと確認
 - **Phase 3: v1 Production** — 音声500–1,000文、2D正本、3D/VRM 1体、Live2D 1体、表情/モーション、公開用パッケージと評価レポート
 
-## 8. 自動検証ゲート（0 token 目標）
+## 9. 自動検証ゲート（0 token 目標）
 
 - `validate_manifest`: 必須項目、重複ID、sha256、split混入、`local_only`の公開混入
 - `validate_rights`: 台帳未登録、期限切れ、クレジット必須の混入
