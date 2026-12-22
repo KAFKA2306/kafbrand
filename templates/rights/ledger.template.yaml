@@ -1,0 +1,18 @@
+schema_version: "0.1"
+status: draft
+entries:
+  - asset_id: "asset_example_001"
+    domain: voice            # voice | character_2d | model_3d | live2d | brand | animation | font | bgm
+    source_url: ""
+    rights_holder: ""
+    license_type: ""         # e.g. CC-BY-4.0 | Apache-2.0 | proprietary | written-consent
+    allowed_uses: []
+    prohibited_uses: []
+    derivative_allowed: false
+    commercial_allowed: false
+    credit_text: ""
+    consent_evidence_ref: "" # private evidence id only
+    valid_from: ""
+    valid_until: ""
+    status: draft            # draft | approved | blocked | expired
+    notes: ""

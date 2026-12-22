@@ -1,0 +1,37 @@
+# kafbrand
+
+声・キャラクター・ブランド・3Dモデル・Live2Dのための**共通正本（Single Source of Truth）**。
+
+このリポジトリには、公開可能な正本・仕様・テンプレート・検証ルールだけを置きます。
+個人の声の生録音、顔写真、同意書、未公開素材、`local_only` 指定のデータは**置きません**（非公開ストレージで別管理します）。
+
+## Status
+
+2026-12-23: initial scaffold。ブランド・キャラクターの実値はオーナー承認後に `canon/` へ確定します。
+
+## Layout
+
+```text
+docs/                  共通方針・データセット設計・権利ポリシー
+templates/canon/       正本テンプレート（identity / world / persona / voice / visual / brand / viseme map）
+templates/rights/      権利・同意台帳テンプレート
+schemas/               JSON Schema（データセット manifest / 権利台帳 / 発話イベント）
+canon/                 承認済みの公開正本（現時点は未確定）
+datasets/              公開データセットの配置ルール（生データは置かない）
+evals/                 固定評価セットと受け入れ基準のルール
+```
+
+## Core rules
+
+1. **One source of truth** — 名前・口調・発音・色・モチーフ・権利は `canon/` と `templates/rights/ledger` を正本にし、各領域はそこから派生させる。
+2. **Rights first** — 音源・声優・画像・3D素材・フォント・BGMは、利用範囲と証跡を権利台帳に記録できないものを使わない。既存の声・声優は「方向性の参考」と「許諾済み派生」を分離する。
+3. **Provenance** — 生成AIを使った素材はモデル/版・seed・prompt・LoRA・workflow版・人手修正・利用可否を記録する。
+4. **Public / private split** — public repo には公開可能なものだけ。個人音声・生データ・同意書・`local_only` は非公開側に置き、公開時は派生・承認済みのみを入れる。
+5. **Evaluation first** — 作る前に固定の評価セットと合格条件を決め、テストを学習・参照から分離する。
+6. **Shared viseme/expression vocabulary** — 音素・口形・VRM BlendShape・Live2D パラメータ・モーションの表情キーを `expression-viseme-map` で対応付ける。
+
+## Dataset design
+
+- [docs/dataset-design.md](docs/dataset-design.md)
+- [docs/rights-policy.md](docs/rights-policy.md)
+- [schemas/](schemas/)

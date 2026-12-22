@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KAFKA2306/kafbrand/schemas/rights-ledger.schema.json",
+  "title": "kafbrand rights ledger entry",
+  "type": "object",
+  "required": [
+    "asset_id", "domain", "rights_holder", "license_type", "allowed_uses",
+    "derivative_allowed", "commercial_allowed", "status"
+  ],
+  "properties": {
+    "asset_id": {"type": "string", "minLength": 1},
+    "domain": {
+      "type": "string",
+      "enum": ["voice", "character_2d", "model_3d", "live2d", "brand", "animation", "font", "bgm", "other"]
+    },
+    "source_url": {"type": "string"},
+    "rights_holder": {"type": "string", "minLength": 1},
+    "license_type": {"type": "string", "minLength": 1},
+    "allowed_uses": {"type": "array", "items": {"type": "string"}},
+    "prohibited_uses": {"type": "array", "items": {"type": "string"}},
+    "derivative_allowed": {"type": "boolean"},
+    "commercial_allowed": {"type": "boolean"},
+    "credit_text": {"type": "string"},
+    "consent_evidence_ref": {"type": "string"},
+    "valid_from": {"type": "string"},
+    "valid_until": {"type": "string"},
+    "status": {"type": "string", "enum": ["draft", "approved", "blocked", "expired"]},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

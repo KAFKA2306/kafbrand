@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KAFKA2306/kafbrand/schemas/utterance-event.schema.json",
+  "title": "kafbrand utterance event",
+  "type": "object",
+  "required": ["utterance_id", "text", "kana", "phonemes", "visemes", "start_ms", "end_ms"],
+  "properties": {
+    "utterance_id": {"type": "string", "minLength": 1},
+    "text": {"type": "string"},
+    "kana": {"type": "string"},
+    "phonemes": {"type": "array", "items": {"type": "string"}},
+    "visemes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["viseme", "start_ms", "end_ms"],
+        "properties": {
+          "viseme": {"type": "string", "enum": ["A", "I", "U", "E", "O", "N", "closed"]},
+          "start_ms": {"type": "integer", "minimum": 0},
+          "end_ms": {"type": "integer", "minimum": 0}
+        },
+        "additionalProperties": false
+      }
+    },
+    "start_ms": {"type": "integer", "minimum": 0},
+    "end_ms": {"type": "integer", "minimum": 0},
+    "emotion": {"type": "string"},
+    "intensity": {"type": "number", "minimum": 0, "maximum": 1},
+    "motion_cue": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}

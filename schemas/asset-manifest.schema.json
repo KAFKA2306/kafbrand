@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KAFKA2306/kafbrand/schemas/asset-manifest.schema.json",
+  "title": "kafbrand asset manifest entry",
+  "type": "object",
+  "required": ["id", "domain", "type", "sha256", "license_tag", "privacy", "status", "created_at", "updated_at"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "domain": {
+      "type": "string",
+      "enum": ["voice", "persona_text", "character_2d", "brand", "model_3d", "live2d", "animation", "eval"]
+    },
+    "type": {"type": "string", "minLength": 1},
+    "path": {"type": "string"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "license_tag": {"type": "string", "minLength": 1},
+    "privacy": {"type": "string", "enum": ["public", "internal", "local_only"]},
+    "status": {"type": "string", "enum": ["draft", "review", "approved", "deprecated"]},
+    "split": {"type": "string", "enum": ["train", "valid", "test", "none"]},
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_asset": {"type": "string"},
+        "author": {"type": "string"},
+        "tool": {"type": "string"},
+        "model": {"type": "string"},
+        "version": {"type": "string"},
+        "seed": {"type": ["integer", "string", "null"]},
+        "prompt": {"type": "string"},
+        "workflow": {"type": "string"},
+        "human_edits": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": false
+}

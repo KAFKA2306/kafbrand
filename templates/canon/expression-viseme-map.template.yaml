@@ -1,0 +1,38 @@
+schema_version: "0.1"
+status: draft
+phonemes: []
+visemes:
+  A:
+    vrm_blendshape: "aa"
+    live2d_mouth_open: 1.0
+    live2d_mouth_form: 0.0
+  I:
+    vrm_blendshape: "ih"
+    live2d_mouth_open: 0.6
+    live2d_mouth_form: 0.2
+  U:
+    vrm_blendshape: "ou"
+    live2d_mouth_open: 0.5
+    live2d_mouth_form: -0.4
+  E:
+    vrm_blendshape: "ee"
+    live2d_mouth_open: 0.7
+    live2d_mouth_form: 0.1
+  O:
+    vrm_blendshape: "oh"
+    live2d_mouth_open: 0.8
+    live2d_mouth_form: -0.6
+expressions:
+  neutral:
+    vrm: ["neutral"]
+    live2d: ["exp_neutral"]
+  joy:
+    vrm: ["happy"]
+    live2d: ["exp_joy"]
+  surprised:
+    vrm: ["surprised"]
+    live2d: ["exp_surprised"]
+  thinking:
+    vrm: ["neutral"]
+    live2d: ["exp_thinking"]
+notes: ""

@@ -1,0 +1,27 @@
+# Local/private data must stay outside this public repository.
+local/
+private/
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.aiff
+*.psd
+*.cmo3
+*.blend
+*.fbx
+*.vrm
+*.unitypackage
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.gguf
+
+# Tooling
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,16 @@
+# Copy to canon/identity.yaml after owner approval. Do not put private data here.
+schema_version: "0.1"
+status: draft
+name: ""
+aliases: []
+pronouns:
+  first_person: ""
+  second_person: ""
+  viewer_address: ""
+tagline: ""
+intro:
+  short_15s: ""
+  medium_60s: ""
+  bio_300: ""
+official_links: []
+notes: ""

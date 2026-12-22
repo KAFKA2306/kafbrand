@@ -1,0 +1,25 @@
+schema_version: "0.1"
+status: draft
+height_impression: ""
+silhouette: []
+palette:
+  primary: ""
+  secondary: ""
+  accent: ""
+  neutral: ""
+  background: ""
+motifs: []
+line_and_shading: ""
+eye_design: ""
+hair: ""
+outfit:
+  default: ""
+  streaming: ""
+  seasonal: ""
+expressions: [neutral, joy, smile, anger, sad, surprise, shy, thinking, sleepy, troubled]
+reference_sources:
+  - asset_id: ""
+    url: ""
+    license_tag: ""
+    notes: ""
+notes: ""

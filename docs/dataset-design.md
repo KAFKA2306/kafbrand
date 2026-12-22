@@ -1,0 +1,150 @@
+# Dataset Design
+
+更新: 2026-12-23 / v0.1（公開用スキャフォールド）
+
+## 目的
+
+1つの共通正本から、声（TTS/ASR）、ペルソナ、キャラクター2D、ブランド、3D/VRM、Live2D、音声連携アニメーションを一貫して展開するためのデータセット仕様。
+
+## 原則
+
+1. **Single Source of Truth** — 名前・呼び方・世界観・口調・声・色・モチーフ・発音・権利は `canon/` を正本とする。
+2. **Rights-first** — 既存の声・声優・画像・3D素材・フォント・BGMは、利用範囲と証跡を権利台帳に記録できないものを使わない。声は「方向性の参考（style reference）」と「許諾済み派生（licensed derivative）」を分離する。
+3. **Provenance** — 生成AIの素材は、モデル/版、seed、prompt、LoRAハッシュ、workflow版、人手修正、利用可否を残す。
+4. **Public / private split** — 生の声・顔写真・同意書・未公開素材・`local_only` は非公開管理。公開 repo には承認済みの正本・派生・メタだけを置く。
+5. **Evaluation-first** — 作りながら基準を変えない。固定テストを学習・参照から分離する。
+6. **Deterministic gates** — スキーマ検証、ハッシュ、重複、欠損、権利タグ、分割漏れ、発音一致、レンダリングチェックは自動スクリプトで行う。
+7. **Shared viseme/expression map** — 音素、口形、VRM BlendShape、Live2D パラメータ、モーションの表情キーを共通語彙で対応付ける。
+
+## 正本とマニフェスト
+
+```text
+canon/
+  identity.yaml
+  world.yaml
+  persona.md
+  voice.yaml
+  visual.yaml
+  brand.yaml
+  expression-viseme-map.yaml
+rights/
+  ledger.yaml
+datasets/<domain>/manifest.jsonl
+evals/<domain>/
+manifests/asset-lineage.jsonl
+```
+
+### アセットマニフェスト最小項目
+
+`id, domain, type, path, sha256, license_tag, privacy, status, split, provenance, created_at, updated_at, notes`
+
+- `privacy`: `public` | `internal` | `local_only`
+- `status`: `draft` | `review` | `approved` | `deprecated`
+- `provenance`: `source_asset`, `author`, `tool`, `model`, `version`, `seed`, `prompt`, `workflow`, `human_edits`
+
+### 発話イベント（音声・3D・Live2Dの共通形式）
+
+```json
+{
+  "utterance_id": "utt_0001",
+  "text": "こんにちは。",
+  "kana": "コンニチワ",
+  "phonemes": ["k", "o", "N", "n", "i", "ch", "i", "w", "a"],
+  "visemes": [{"viseme": "A", "start_ms": 0, "end_ms": 120}],
+  "start_ms": 0,
+  "end_ms": 850,
+  "emotion": "neutral",
+  "intensity": 0.5,
+  "motion_cue": null
+}
+```
+
+## 1. 声（Voice / TTS・ASR）
+
+### 正本（voice.yaml）
+
+- 参考音源・声優・キャラクター名/URLと許諾区分（`style_reference_only` / `licensed_derivative`）
+- 目標特性: 音域、話速、年齢感、明るさ/落ち着き、息遣い、語尾、アクセント、感情幅
+- 発音辞書（`pronunciation.tsv`）: 固有名詞、ブランド名、単位、英単語、数字の読み
+- 禁止: 許諾のない声質模倣、なりすまし、クレジット偽装
+
+### 収録仕様
+
+- mono / 48 kHz 収録（配信用に 24 kHz 派生を保持）/ 16-bit 以上 / -18 dBFS 前後 / 前後 0.3–0.5 秒無音
+- 1 文 2–10 秒、長文は 10–20 秒に分割。静かな部屋でマイク距離・ゲインを一定に保つ
+- メタデータ: `id, speaker_id, script_id, split, text, kana, phonemes, style, emotion, speed, duration_sec, sample_rate, recorded_at, device, room, license_tag, privacy, sha256`
+- train/valid/test は**セッション・話題・文型**で分離し、同一文の言い換えを跨がせない
+
+### 台本ドメイン（段階収集）
+
+| ドメイン | Pilot | v1 目標 |
+|---|---|---|
+| 音素バランス日本語 | 100 文 | 500–1,000 文 |
+| ブランド・技術用語・数字・英字混じり | 30 文 | 100 文 |
+| 日常会話・相槌 | 20 文 | 100 文 |
+| 感情・演じ分け（neutral / happy / calm / surprised / shy / thinking / apologetic / excited） | 各 5 文 | 各 10–20 文 |
+| 長文・早口・ささやき・間 | 各 2 本 | 各 10 本 |
+| ASR 用の自然発話（読み上げでない説明・質問） | 20 文 | 100 文 |
+
+### 評価
+
+- TTS: 自然さ、聞き取りやすさ、キャラらしさ、抑揚、発音一致、同一 seed 再現性、長文安定性、失敗率、RTFx、初回/ウォーム時速度
+- ASR: CER（strict / flex / kana）、固有名詞正答率、RTFx、ノイズ/マイク条件別
+- 公開時のクレジット/開示、透かし・来歴方針を `voice.yaml` に記録
+
+## 2. ペルソナ・ブランド（テキスト）
+
+- 正本: 名前、別名、呼び方、一人称、二人称、口調、文末パターン、価値観、得意/苦手、関係性、世界観、禁止/境界、キャッチコピー、自己紹介（15秒 / 60秒 / 300字）
+- データセット:
+  - `persona_core` 20–50 本（正本 Q&A）
+  - `dialogue_examples` 50–200 本（説明、雑談、励まし、断り、境界対応）
+  - `brand_copy`（タグライン、OP/ED、告知、プロフィール、タイトル例）
+  - `boundary_examples`（誇張・依存・権利・医療/投資/政治などの禁止と安全な返し）
+  - `eval_holdout` 30 本固定（口調らしさ・正確性・キャラ崩れ）
+- 品質基準: 正本間の矛盾なし、口調が例文化されている、TTS で正本を読み上げて不自然でない
+
+## 3. キャラクター 2D・ビジュアル
+
+- 参照ボード: 正面/横/背面、顔アップ、髪、目、手、衣装、小物、シルエット、カラーパレット（HEX）、線幅/塗り/影、モチーフ
+- 表情シート: neutral / joy / smile / anger / sad / surprise / shy / thinking / sleepy / troubled
+- 衣装: 通常、配信用、季節/コラボ用のトグル差分。Layered PSD と 3D で同名規約
+- 来歴: checkpoint/LoRA ハッシュ、seed、prompt/negative、ControlNet/参照画像、ComfyUI workflow版、人手修正、採用/却下理由、利用可否
+
+## 4. 3Dモデル / VRM / VRChat
+
+- ターゲット（v0 仮）: Unity 2022.3 系 / VRChat SDK 現行 / VRM 0.x か 1.0 を正本化 / PC優先（Quest対応は別ターゲット）/ ポリゴン・テクスチャ・シェーダ予算を明文化
+- 既存アセットの棚卸し: `reuse` / `modify` / `rebuild` をアセット単位で決定
+- データ: 参照画像/ターンアラウンド、身長・頭身、base mesh → retopo → UV → texture → rig → blendshape → physics → LOD
+- BlendShape: VRM 標準表情、口形 A/I/U/E/O、まばたき/視線/眉。`expression-viseme-map` と一致
+- 動作: 待機・配信・VRChatモーション、テストクリップ 10–30 秒、表情キー
+- 検証: 4面レンダー、リグ可動域、表情差分、VRChatアップロード前チェック、マテリアル一覧、ライセンス
+- メタデータ: `asset_id, stage, source_asset, author, license_tag, polycount, texture_size, blendshapes, bones, checksum, render_paths, status`
+
+## 5. Live2D
+
+- PSD レイヤ規約: `face`, `eye_L/R`, `brow_L/R`, `mouth`, `hair_front/back`, `body`, `arm_L/R`, `outfit`, `accessory`。左右・前後・描画順を統一
+- パラメータ: `ParamEyeLOpen/ROpen`, `ParamEyeBallX/Y`, `ParamMouthOpenY`, `ParamMouthForm`, `ParamBrowLY/RY`, `ParamAngleX/Y/Z`, `ParamBodyAngleX/Y/Z`, `ParamBreath`, 髪/衣装物理、表情トグル
+- データ: パーツ分けPSD、デフォーマー、パラメータ一覧、モーション/表情ファイル、`*.model3.json`、`*.cmo3`、書き出し（Web/Unity）、検証動画/GIF、Cubism版・ライセンス
+- 音声連携: 音素→口形（A/I/U/E/O）、感情→表情プリセット、`UtteranceEvent` とリップシンクのタイムライン
+
+## 6. アニメーション・音声連携
+
+- `UtteranceEvent` を TTS/ASR 出力から生成し、3D（BlendShape）と Live2D（パラメータ）が同じイベントを消費する
+- 評価: リップシンクずれ 80 ms 未満を目標、表情切替の破綻なし、長時間発話でドリフトなし
+
+## 7. 制作フェーズ
+
+- **Phase 0: Inventory & Rights** — 既存アセット、参考声・声優、許諾状況の棚卸し。未登録素材は使わない
+- **Phase 1: Canon Core** — identity / world / persona / voice direction / visual direction / brand を1ページ確定（承認）
+- **Phase 2: Pilot Dataset** — 音声100文、2D参照・表情ラフ、3D既存1体の適合、Live2Dパーツ/パラメータ設計、ブランドコピー20本。自己テストと確認
+- **Phase 3: v1 Production** — 音声500–1,000文、2D正本、3D/VRM 1体、Live2D 1体、表情/モーション、公開用パッケージと評価レポート
+
+## 8. 自動検証ゲート（0 token 目標）
+
+- `validate_manifest`: 必須項目、重複ID、sha256、split混入、`local_only`の公開混入
+- `validate_rights`: 台帳未登録、期限切れ、クレジット必須の混入
+- `validate_pronunciation`: `pronunciation.tsv` の用語と正本/評価文の一致
+- `validate_split`: 同一セッション/文型の train-test 漏れ
+- `validate_viseme_map`: 音素/口形/BlendShape/Live2Dパラメータの対応漏れ
+- `render_check`: 3D 4面・表情差分、Live2Dパラメータ端値、破綻検出
+- 1つでも失敗したら学習・公開に進まない

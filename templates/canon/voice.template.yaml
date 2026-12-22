@@ -1,0 +1,30 @@
+schema_version: "0.1"
+status: draft
+language: ja
+reference_voice:
+  name: ""
+  url: ""
+  permission_mode: style_reference_only   # style_reference_only | licensed_derivative
+  consent_evidence_ref: ""                # private ledger reference only
+  notes: ""
+target_traits:
+  pitch: ""
+  speed: ""
+  age_impression: ""
+  brightness: ""
+  calmness: ""
+  breathiness: ""
+  accent: ""
+  emotional_range: ""
+allowed_styles: [neutral, calm, happy, surprised, shy, thinking, apologetic, excited]
+prohibited_imitations: true
+pronunciation_dictionary: pronunciation.tsv
+evaluation:
+  min_intelligibility: ""
+  max_cer_strict: null
+  target_rtfx_cpu: null
+  holdout_manifest: evals/voice/manifest.jsonl
+disclosure:
+  synthetic_voice_notice: true
+  credit_text: ""
+notes: ""
