@@ -1,0 +1,135 @@
+# 記入例 v0.1: 固定文言WAV cue_1..5.wav（2026-12-23 生成）
+# 実測元:
+#   - %TEMP%/opencode/chibi-tts-min/tts_1..5.json（model, voice, sample_rate, audio_sec）
+#   - %TEMP%/opencode/chibi-tts-min/cue_1..5.wav の SHA-256 と RIFF チャンク
+#   - %TEMP%/opencode/chibi-tts-min/asr_1..5.json（text, kana）
+# 注意:
+#   - WAV/JSON はローカル検証用で公開リポジトリに含めない（*.wav は .gitignore 対象）。
+#     wav_path は staging ディレクトリ内のファイル名。完全パスは上記。
+#   - seed=42 と生成日 2026-12-23 は生成時の指定・記録による。tts_*.json には seed が無い。
+#   - generated_at は WAV ファイルの mtime（+09:00）。
+#   - text/kana は TTS 入力ログが残っていないため asr_*.json の ASR 結果。
+#     cue_3 は ASR が「最新段」と認識しており、入力原文と異なる可能性がある。
+schema_version: "0.1"
+notes: "chibi-voice CLI で生成した固定文言5本の実測記入例。SilentCipherデコーダはローカルに無く、透かし残存は未検証（詳細は watermark-check-v0.md）。"
+assets:
+  - asset_id: "chibi-voice/cue_1"
+    utterance_id: "cue_1"
+    text: "衣装の試着が完了しました。"
+    kana: "イショウノシチャクガカンリョウシマシタ"
+    voice: "torano"
+    model_name: "chibi-tts-torano"
+    model_version_or_commit: "0.1.0 (config.json source.commit=862e58717ac5bc9373e6dd9b2f7b6172d6d095bf, step 113000)"
+    seed: 42
+    sample_rate: 24000
+    duration_sec: 2.517
+    generated_at: "2026-12-23T07:41:45+09:00"
+    generator_tool: "chibi-voice CLI (chibi_voice_cli.py, local wrapper)"
+    generator_version: "unknown for local wrapper; chibi-tts 0.1.0, chibi-yomi 0.1.0"
+    watermark_declared: false
+    watermark_detail: "上流 chibi-tts / chibi-tts-torano の README・model card・config.json に出力WAVへの透かし宣言なし。SilentCipherの記述は teacher Irodori-TTS v4.1-Small の公式出力に関するもの。RIFFチャンクは fmt/data のみ。SilentCipherデコーダ未導入のため残存透かしは未検証。"
+    watermark_checked: "metadata_only_decoder_unavailable"
+    disclosure_text: "本音声はAI音声合成（chibi-tts-torano、話者 torano）で生成した合成音声です。実在の人物の声ではありません。"
+    license_tag: "Apache-2.0"
+    source_url: "https://huggingface.co/tlano/chibi-tts-torano"
+    wav_path: "cue_1.wav"
+    wav_sha256: "2a4ac97ae67034331c1fe61d3bf4d303c65b699a575372531f94a4d23a465485"
+    human_edits: "none (chibi-voice CLI が PCM_16 で直接書き出し、事後編集なし)"
+    intended_uses: ["UI固定文言の音声キュー", "kafbrand配布物の同梱サンプル（権利台帳登録後）"]
+    notes: "tts_1.json audio_sec=2.517, sample_rate=24000, model=chibi-tts-torano, voice=torano。text/kana は asr_1.json（ASR）由来でTTS入力原文は未ログ。"
+  - asset_id: "chibi-voice/cue_2"
+    utterance_id: "cue_2"
+    text: "試着に失敗しました。もう一度お試しください。"
+    kana: "シチャクニシッパイシマシタ_モウイチドオタメシクダサイ"
+    voice: "torano"
+    model_name: "chibi-tts-torano"
+    model_version_or_commit: "0.1.0 (config.json source.commit=862e58717ac5bc9373e6dd9b2f7b6172d6d095bf, step 113000)"
+    seed: 42
+    sample_rate: 24000
+    duration_sec: 4.117
+    generated_at: "2026-12-23T07:42:06+09:00"
+    generator_tool: "chibi-voice CLI (chibi_voice_cli.py, local wrapper)"
+    generator_version: "unknown for local wrapper; chibi-tts 0.1.0, chibi-yomi 0.1.0"
+    watermark_declared: false
+    watermark_detail: "上流 chibi-tts / chibi-tts-torano の README・model card・config.json に出力WAVへの透かし宣言なし。SilentCipherの記述は teacher Irodori-TTS v4.1-Small の公式出力に関するもの。RIFFチャンクは fmt/data のみ。SilentCipherデコーダ未導入のため残存透かしは未検証。"
+    watermark_checked: "metadata_only_decoder_unavailable"
+    disclosure_text: "本音声はAI音声合成（chibi-tts-torano、話者 torano）で生成した合成音声です。実在の人物の声ではありません。"
+    license_tag: "Apache-2.0"
+    source_url: "https://huggingface.co/tlano/chibi-tts-torano"
+    wav_path: "cue_2.wav"
+    wav_sha256: "d8ee763d455b27122919246e800cd8c8cdfb449ded01ddae22be13d460fd8862"
+    human_edits: "none (chibi-voice CLI が PCM_16 で直接書き出し、事後編集なし)"
+    intended_uses: ["UI固定文言の音声キュー", "kafbrand配布物の同梱サンプル（権利台帳登録後）"]
+    notes: "tts_2.json audio_sec=4.117, sample_rate=24000, model=chibi-tts-torano, voice=torano。text/kana は asr_2.json（ASR）由来でTTS入力原文は未ログ。"
+  - asset_id: "chibi-voice/cue_3"
+    utterance_id: "cue_3"
+    text: "最新段が必要です。画面の案内に従ってください。"
+    kana: "サイシンダンガヒツヨウデス_ガメンノアンナイニシタガッテクダサイ"
+    voice: "torano"
+    model_name: "chibi-tts-torano"
+    model_version_or_commit: "0.1.0 (config.json source.commit=862e58717ac5bc9373e6dd9b2f7b6172d6d095bf, step 113000)"
+    seed: 42
+    sample_rate: 24000
+    duration_sec: 4.555
+    generated_at: "2026-12-23T07:42:37+09:00"
+    generator_tool: "chibi-voice CLI (chibi_voice_cli.py, local wrapper)"
+    generator_version: "unknown for local wrapper; chibi-tts 0.1.0, chibi-yomi 0.1.0"
+    watermark_declared: false
+    watermark_detail: "上流 chibi-tts / chibi-tts-torano の README・model card・config.json に出力WAVへの透かし宣言なし。SilentCipherの記述は teacher Irodori-TTS v4.1-Small の公式出力に関するもの。RIFFチャンクは fmt/data のみ。SilentCipherデコーダ未導入のため残存透かしは未検証。"
+    watermark_checked: "metadata_only_decoder_unavailable"
+    disclosure_text: "本音声はAI音声合成（chibi-tts-torano、話者 torano）で生成した合成音声です。実在の人物の声ではありません。"
+    license_tag: "Apache-2.0"
+    source_url: "https://huggingface.co/tlano/chibi-tts-torano"
+    wav_path: "cue_3.wav"
+    wav_sha256: "3d4a7b6120f22b8f024585162fca8fd8e8a69aa8ed447e913e59a380aba5f312"
+    human_edits: "none (chibi-voice CLI が PCM_16 で直接書き出し、事後編集なし)"
+    intended_uses: ["UI固定文言の音声キュー", "kafbrand配布物の同梱サンプル（権利台帳登録後）"]
+    notes: "tts_3.json audio_sec=4.555, sample_rate=24000, model=chibi-tts-torano, voice=torano。text/kana は asr_3.json（ASR）由来でTTS入力原文は未ログ。ASRは「最新段」と認識しており、入力原文（例: 最新版）と不一致の可能性がある。"
+  - asset_id: "chibi-voice/cue_4"
+    utterance_id: "cue_4"
+    text: "修復が完了しました。先へ進めます。"
+    kana: "シュウフクガカンリョウシマシタ_サキエススメマス"
+    voice: "torano"
+    model_name: "chibi-tts-torano"
+    model_version_or_commit: "0.1.0 (config.json source.commit=862e58717ac5bc9373e6dd9b2f7b6172d6d095bf, step 113000)"
+    seed: 42
+    sample_rate: 24000
+    duration_sec: 3.84
+    generated_at: "2026-12-23T07:43:02+09:00"
+    generator_tool: "chibi-voice CLI (chibi_voice_cli.py, local wrapper)"
+    generator_version: "unknown for local wrapper; chibi-tts 0.1.0, chibi-yomi 0.1.0"
+    watermark_declared: false
+    watermark_detail: "上流 chibi-tts / chibi-tts-torano の README・model card・config.json に出力WAVへの透かし宣言なし。SilentCipherの記述は teacher Irodori-TTS v4.1-Small の公式出力に関するもの。RIFFチャンクは fmt/data のみ。SilentCipherデコーダ未導入のため残存透かしは未検証。"
+    watermark_checked: "metadata_only_decoder_unavailable"
+    disclosure_text: "本音声はAI音声合成（chibi-tts-torano、話者 torano）で生成した合成音声です。実在の人物の声ではありません。"
+    license_tag: "Apache-2.0"
+    source_url: "https://huggingface.co/tlano/chibi-tts-torano"
+    wav_path: "cue_4.wav"
+    wav_sha256: "881faf8d645c35a431a9b39042d940672780e4862baae3c89536aa839bfe5a12"
+    human_edits: "none (chibi-voice CLI が PCM_16 で直接書き出し、事後編集なし)"
+    intended_uses: ["UI固定文言の音声キュー", "kafbrand配布物の同梱サンプル（権利台帳登録後）"]
+    notes: "tts_4.json audio_sec=3.84, sample_rate=24000, model=chibi-tts-torano, voice=torano。text/kana は asr_4.json（ASR）由来でTTS入力原文は未ログ。"
+  - asset_id: "chibi-voice/cue_5"
+    utterance_id: "cue_5"
+    text: "準備ができました。内容を確認してください。"
+    kana: "ジュンビガデキマシタ_ナイヨウヲカクニンシテクダサイ"
+    voice: "torano"
+    model_name: "chibi-tts-torano"
+    model_version_or_commit: "0.1.0 (config.json source.commit=862e58717ac5bc9373e6dd9b2f7b6172d6d095bf, step 113000)"
+    seed: 42
+    sample_rate: 24000
+    duration_sec: 3.936
+    generated_at: "2026-12-23T07:43:32+09:00"
+    generator_tool: "chibi-voice CLI (chibi_voice_cli.py, local wrapper)"
+    generator_version: "unknown for local wrapper; chibi-tts 0.1.0, chibi-yomi 0.1.0"
+    watermark_declared: false
+    watermark_detail: "上流 chibi-tts / chibi-tts-torano の README・model card・config.json に出力WAVへの透かし宣言なし。SilentCipherの記述は teacher Irodori-TTS v4.1-Small の公式出力に関するもの。RIFFチャンクは fmt/data のみ。SilentCipherデコーダ未導入のため残存透かしは未検証。"
+    watermark_checked: "metadata_only_decoder_unavailable"
+    disclosure_text: "本音声はAI音声合成（chibi-tts-torano、話者 torano）で生成した合成音声です。実在の人物の声ではありません。"
+    license_tag: "Apache-2.0"
+    source_url: "https://huggingface.co/tlano/chibi-tts-torano"
+    wav_path: "cue_5.wav"
+    wav_sha256: "da27e8819418f2852a8efa6dedc6433616672e8033d2d9f87b233a798a2d2b4f"
+    human_edits: "none (chibi-voice CLI が PCM_16 で直接書き出し、事後編集なし)"
+    intended_uses: ["UI固定文言の音声キュー", "kafbrand配布物の同梱サンプル（権利台帳登録後）"]
+    notes: "tts_5.json audio_sec=3.936, sample_rate=24000, model=chibi-tts-torano, voice=torano。text/kana は asr_5.json（ASR）由来でTTS入力原文は未ログ。"

@@ -1,0 +1,32 @@
+# AI生成音声WAVの開示・来歴テンプレート v0.1
+# 記入後、schemas/generated-audio-provenance.schema.json で検証する。
+# 未確認の透かしを「検証済み」と書かない。watermark_checked は次から選ぶ:
+#   not_checked | metadata_only_decoder_unavailable | decoder_unavailable |
+#   decoder_detected | decoder_not_detected
+schema_version: "0.1"
+notes: "1ファイル1レコードでも、複数assetを assets 配列にまとめてもよい。"
+assets:
+  - asset_id: "REPLACE_ME"
+    utterance_id: "REPLACE_ME"
+    text: "REPLACE_ME"                      # 発話テキスト（表示用）
+    kana: "REPLACE_ME"                      # 読み（かな）。ASR由来なら notes に明記
+    voice: "REPLACE_ME"                     # 例: torano
+    model_name: "REPLACE_ME"                # 例: chibi-tts-torano
+    model_version_or_commit: "REPLACE_ME"   # 例: 0.1.0 / commit 862e587...
+    seed: 0
+    sample_rate: 1                          # REPLACE: Hz（例: 24000）
+    duration_sec: 0.001                     # REPLACE: 秒（例: 2.517）
+    generated_at: "2000-01-01T00:00:00+00:00"
+    generator_tool: "REPLACE_ME"            # 例: chibi-voice CLI (chibi_voice_cli.py)
+    generator_version: "REPLACE_ME"         # 実際に分かる範囲。不明なら unknown と書く
+    watermark_declared: false               # 生成器/上流が透かしを宣言しているか
+    watermark_detail: "REPLACE_ME"          # 宣言元・記述・確認範囲を具体的に
+    watermark_checked: "not_checked"
+    disclosure_text: "REPLACE_ME"           # 同梱物/商品ページに出すAI開示文
+    license_tag: "REPLACE_ME"               # 例: Apache-2.0
+    source_url: "https://example.invalid/REPLACE_ME"
+    wav_path: "REPLACE_ME"                  # 配布パッケージ内またはローカル管理上のパス
+    wav_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    human_edits: "REPLACE_ME"               # なしなら none
+    intended_uses: ["REPLACE_ME"]
+    notes: "REPLACE_ME"
