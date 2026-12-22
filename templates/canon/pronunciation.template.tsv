@@ -20,10 +20,10 @@ KaihenFactory	カイヘンファクトリー	bot_name	chibi TTS/ASR往復で改�
 Soros	ソロス	bot_name	chibi TTS往復で改善確認
 3DArtist	スリーディーアーティスト	bot_name	chibi TTS往復で改善確認
 kafstyler	カフスタイラー	bot_name	chibi TTS往復で改善確認
-aschenbrenner	アッシェンブレンナー	bot_name	chibi TTS往復で改善確認
-dbt	ディービーティー	infra	chibi TTS往復で改善確認
-DuckDB	ダックディービー	infra	chibi TTS往復で改善確認
-VRMA	ブイアールエムエー	infra	chibi TTS往復で改善確認
-Needs you	ニーズユー	infra	chibi TTS往復で改善確認
-実ログ	ジツログ	general	要再試聴
-既存本番	キゾンホンバン	general	要再試聴
+aschenbrenner	アッシェンブレンナー	bot_name	再検証もシェ→セ残存。試聴で切り分け
+dbt	ディービーティー	infra	実文で安定（単語単独は語末切れ）
+DuckDB	ダックディービー	infra	実文で安定（単語単独は欠落）
+VRMA	ブイアールエムエー	infra	実文で安定（単語単独は欠落）
+Needs you	ニーズユー	infra	実文で安定（単語単独は語末欠け）
+実ログ	ジツログ	general	再検証もグ→ク残存。試聴で切り分け
+既存本番	キゾンホンバン	general	再検証もキ/ゾ揺れ残存。試聴で切り分け
