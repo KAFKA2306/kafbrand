@@ -27,3 +27,15 @@ VRMA	ブイアールエムエー	infra	実文で安定（単語単独は欠落�
 Needs you	ニーズユー	infra	実文で安定（単語単独は語末欠け）
 実ログ	ジツログ	general	再検証もグ→ク残存。試聴で切り分け
 既存本番	キゾンホンバン	general	再検証もキ/ゾ揺れ残存。試聴で切り分け
+ROE	自己資本利益率	finance	回帰評価セット v0 で実測
+HBM	エイチビーエム	finance	回帰評価セット v0 で実測
+ASML	エーエスエムエル	company	回帰評価セット v0 で実測
+EUV	イーユーブイ	finance	回帰評価セット v0 で実測
+TSMC	ティーエスエムシー	company	回帰評価セット v0 で実測
+OpenAI	オープンエーアイ	company	回帰評価セット v0 で実測
+BOOTH	ブース	platform	回帰評価セット v0 で実測
+VRChat	ブイアールチャット	platform	回帰評価セット v0 で実測
+Studio Kafka	スタジオ・カフカ	brand	回帰評価セット v0 で実測
+月島なお	ツキシマナオ	cast	読みは要確認（characters.jsonに記載なし）
+白瀬しずく	シラセシズク	cast	一般的な姓読みは「しらせ」。正本に読み記載なし・要確認
+日向はるか	ヒナタハルカ	cast	読みは要確認（characters.jsonに記載なし）
