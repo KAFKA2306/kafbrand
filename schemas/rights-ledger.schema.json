@@ -24,6 +24,8 @@
     "consent_evidence_ref": {"type": "string"},
     "valid_from": {"type": "string"},
     "valid_until": {"type": "string"},
+    "disclosure_policy": {"type": "string"},
+    "voice_impersonation_guard": {"type": "array", "items": {"type": "string"}},
     "status": {"type": "string", "enum": ["draft", "approved", "blocked", "expired"]},
     "notes": {"type": "string"}
   },

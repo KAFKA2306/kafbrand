@@ -14,5 +14,7 @@ entries:
     consent_evidence_ref: "" # private evidence id only
     valid_from: ""
     valid_until: ""
+    disclosure_policy: ""    # 合成声/AI開示の要件
+    voice_impersonation_guard: [] # 禁止する実在声優名・模倣タグ
     status: draft            # draft | approved | blocked | expired
     notes: ""

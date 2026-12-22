@@ -30,6 +30,8 @@ canon/
   visual.yaml
   brand.yaml
   expression-viseme-map.yaml
+  pronunciation.tsv           # 読み正本: 表示テキスト / 読みテキスト / 品詞・メモ
+  cast.yaml                   # 看板キャラと共有キャスト、bot/用途への配役
   bots/<bot_id>.yaml          # 役割・参照する persona/voice/visual・既定アバター・使える用途
   uses/<use_id>.yaml          # 出力先（web/Live2D/VRM/VRChat/Warudo/動画等）・対話形態・遅延目標
 rights/
@@ -47,6 +49,7 @@ adapters/                      # ランタイム・レンダラー・配信先�
 - `privacy`: `public` | `internal` | `local_only`
 - `status`: `draft` | `review` | `approved` | `deprecated`
 - `provenance`: `source_asset`, `author`, `tool`, `model`, `version`, `seed`, `prompt`, `workflow`, `human_edits`
+- 来歴の逆引き（許諾撤回・差し替え用）: `upstream_ids[]` と `revoked_action`（`stop` / `regenerate` / `replace`）を `manifests/asset-lineage.jsonl` の必須項目にし、上流素材がNGになった時の影響範囲を即特定できるようにする。
 
 ### 発話イベント（音声・3D・Live2Dの共通形式）
 
@@ -72,6 +75,7 @@ adapters/                      # ランタイム・レンダラー・配信先�
 - 参考音源・声優・キャラクター名/URLと許諾区分（`style_reference_only` / `licensed_derivative`）
 - 目標特性: 音域、話速、年齢感、明るさ/落ち着き、息遣い、語尾、アクセント、感情幅
 - 発音辞書（`pronunciation.tsv`）: 固有名詞、ブランド名、単位、英単語、数字の読み
+- 表記分離: 「字幕・表示テキスト」と「TTS入力テキスト」を分離し、表記と読みを `pronunciation.tsv` で対応付ける（例: `GO -> ジーオー`、`NAV -> エヌエーヴィー`、`Moderna -> モデルナ`）。固有名詞・英字・数字の誤読は読み辞書と ASR 回帰で守る。
 - 禁止: 許諾のない声質模倣、なりすまし、クレジット偽装
 
 ### 収録仕様
@@ -108,6 +112,9 @@ adapters/                      # ランタイム・レンダラー・配信先�
   - `boundary_examples`（誇張・依存・権利・医療/投資/政治などの禁止と安全な返し）
   - `eval_holdout` 30 本固定（口調らしさ・正確性・キャラ崩れ）
 - 品質基準: 正本間の矛盾なし、口調が例文化されている、TTS で正本を読み上げて不自然でない
+- キャスト構成（`canon/cast.yaml`）: 看板キャラと補助役を先に確定する。全botが同一人物である必要はないが、**botごとに別オリジナルキャラを必須にしない**。bot/用途は共有キャストを参照し、役割差分（トーン・衣装・話速）で対応する。運用負荷と公開ブランドの分散を避けるため、キャラ数は少数に保つ。
+- チャネル別派生規約（Surface Adapter、`brand.yaml` 内）: AIアシスタント（正確性・短応答）、YouTube/秒算マネー（誤認防止・免責・フック）、VRChat（近距離会話・負荷）、BOOTH（商用ライセンス表記）ごとに「変えない核（名前・価値観・NG線・ロゴ余白・HEX）」と「変えてよい要素（衣装・話速・丁寧度・BGM）」を分離する。
+- 開示・なりすまし防止: `brand.yaml` と `rights/ledger` に `disclosure_policy`（合成声・AI補助の開示文）と `voice_impersonation_guard`（公開プロンプトでの実在声優名・連想タグ禁止リスト）を持たせ、自動ゲートで検査する。
 
 ## 3. キャラクター 2D・ビジュアル
 
@@ -137,6 +144,7 @@ adapters/                      # ランタイム・レンダラー・配信先�
 
 - `UtteranceEvent` を TTS/ASR 出力から生成し、3D（BlendShape）と Live2D（パラメータ）が同じイベントを消費する
 - 評価: リップシンクずれ 80 ms 未満を目標、表情切替の破綻なし、長時間発話でドリフトなし
+- 結合スモーク評価（`evals/integration/`）: 同一の10–15秒シナリオ（挨拶・説明・驚き・お断り）を「テキスト→TTS→音素/口形→Live2D/VRM」まで通す固定評価。声と顔の年齢感ズレ、性格と抑揚ズレ、リップシンク破綻を早期検出する。
 
 ## 7. 全用途・全bot 共通基盤（横断）
 
@@ -148,10 +156,10 @@ adapters/                      # ランタイム・レンダラー・配信先�
 
 ## 8. 制作フェーズ
 
-- **Phase 0: Inventory & Rights** — 既存アセット、参考声・声優、許諾状況の棚卸し。未登録素材は使わない
-- **Phase 1: Canon Core** — identity / world / persona / voice direction / visual direction / brand を1ページ確定（承認）
-- **Phase 2: Pilot Dataset** — 音声100文、2D参照・表情ラフ、3D既存1体の適合、Live2Dパーツ/パラメータ設計、ブランドコピー20本。自己テストと確認
-- **Phase 3: v1 Production** — 音声500–1,000文、2D正本、3D/VRM 1体、Live2D 1体、表情/モーション、公開用パッケージと評価レポート
+- **Phase 0: Inventory & Rights** — 既存アセット、参考声・声優、許諾状況の棚卸し。未登録素材は使わない。共通出力列: `asset_id, repo_or_path, owner_bot, format, license_status, quality_note, decision(reuse|modify|rebuild|drop), blocker`
+- **Phase 1: Canon Core** — identity / world / persona / voice direction / visual direction / brand / cast / 権利台帳を**1枚の Canon Core ボード**にまとめてオーナー承認（個別確認を乱発しない）
+- **Phase 2: Pilot Dataset（最初の公開パイロット）** — 公開実績のある「秒算マネー」1本（またはOP/ED）に、canon の発音辞書・声方向性・2Dキャラ（参照/表情数点）を当てる。音声100文・2Dラフ・ブランドコピー20本を小さく試し、既存比の再生/保持率/制作時間で効果を見る。**3D/VRMとLive2Dを同時に作り込まない**。3D/VRM・Live2D本格リグ・声学習は、配信/VRChat/グッズ等の需要シグナルが出たら1つずつ着手する
+- **Phase 3: v1 Production** — 需要シグナル後: 音声500–1,000文、2D正本、3D/VRM 1体、Live2D 1体、表情/モーション、公開用パッケージと評価レポート。全用途・全bot共通基盤は維持しつつ、制作は段階的に展開する
 
 ## 9. 自動検証ゲート（0 token 目標）
 
@@ -160,5 +168,7 @@ adapters/                      # ランタイム・レンダラー・配信先�
 - `validate_pronunciation`: `pronunciation.tsv` の用語と正本/評価文の一致
 - `validate_split`: 同一セッション/文型の train-test 漏れ
 - `validate_viseme_map`: 音素/口形/BlendShape/Live2Dパラメータの対応漏れ
+- `validate_disclosure`: 合成声/AI開示文の欠落、`voice_impersonation_guard` に載る実在声優名・連想タグの公開プロンプト混入
+- `validate_revocation`: `upstream_ids[]` の逆引きで撤回済み・blocked素材の派生が残っていないか
 - `render_check`: 3D 4面・表情差分、Live2Dパラメータ端値、破綻検出
 - 1つでも失敗したら学習・公開に進まない

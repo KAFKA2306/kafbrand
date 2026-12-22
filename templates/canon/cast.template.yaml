@@ -1,0 +1,17 @@
+# Copy to canon/cast.yaml after owner approval. Keep the cast small; bots/uses reference shared characters.
+schema_version: "0.1"
+status: draft
+flagship_character_id: ""
+cast:
+  - character_id: ""
+    display_name: ""
+    role: flagship        # flagship | support | shared
+    canon_refs:
+      identity: canon/identity.yaml
+      persona: canon/persona.md
+      voice: canon/voice.yaml
+      visual: canon/visual.yaml
+    assigned_bots: []      # canon/bots/<bot_id>.yaml の bot_id
+    assigned_uses: []      # canon/uses/<use_id>.yaml の use_id
+    notes: ""
+notes: ""

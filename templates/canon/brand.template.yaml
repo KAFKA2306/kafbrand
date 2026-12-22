@@ -10,5 +10,24 @@ tone_of_voice:
 content_pillars: []
 credit_rules: ""
 ai_disclosure_rules: ""
+disclosure_policy:
+  synthetic_voice_notice: ""
+  ai_assist_notice: ""
+voice_impersonation_guard:
+  banned_names: []          # 実在の声優・著名人名（公開プロンプト禁止）
+  banned_tags: []           # 連想タグ・模倣指示
+surface_adapters:           # チャネル別に変えない核 / 変えてよい要素
+  assistant:
+    immutables: []
+    variable: []
+  youtube_byosan:
+    immutables: []
+    variable: []
+  vrchat:
+    immutables: []
+    variable: []
+  booth:
+    immutables: []
+    variable: []
 usage_guidelines_url: ""
 notes: ""

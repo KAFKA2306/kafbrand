@@ -32,6 +32,8 @@
       },
       "additionalProperties": true
     },
+    "upstream_ids": {"type": "array", "items": {"type": "string"}},
+    "revoked_action": {"type": "string", "enum": ["stop", "regenerate", "replace"]},
     "created_at": {"type": "string", "format": "date-time"},
     "updated_at": {"type": "string", "format": "date-time"},
     "notes": {"type": "string"}
