@@ -8,7 +8,7 @@
 
 | 区分 | 同梱物 | ローカル確認元 | 版 / ソース | ライセンス | 同梱する表示物 |
 |---|---|---|---|---|---|
-| TTSモデル | `chibi-tts-torano`（voice: torano、24 kHz、単独話者） | `C:\Users\100ca\.local\chibi-voice\ToraSpeech\models\tts\chibi-tts-torano\` | version 0.1.0 / step 113000 / config source commit `862e58717ac5bc9373e6dd9b2f7b6172d6d095bf` / HF repo sha `1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0` | Apache-2.0 | `licenses/Apache-2.0.txt`, `NOTICE.md`, `model-cards/chibi-tts-torano.md`, `CREDITS.md` |
+| TTSモデル | `chibi-tts-torano`（voice: torano、24 kHz、単独話者） | `<LOCAL_CHIBI_VOICE>\ToraSpeech\models\tts\chibi-tts-torano\` | version 0.1.0 / step 113000 / config source commit `862e58717ac5bc9373e6dd9b2f7b6172d6d095bf` / HF repo sha `1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0` | Apache-2.0 | `licenses/Apache-2.0.txt`, `NOTICE.md`, `model-cards/chibi-tts-torano.md`, `CREDITS.md` |
 | TTSモデル | `chibi-tts`（voices: yamato, mio） | `...\ToraSpeech\models\tts\chibi-tts\` | version 0.1.0 / step 110000 / config source commit `47ea0989af8c150f4d9bbac10f695aba43556ead` / HF repo sha `f1d97065f3bd87586e2af41aef24e9acc8569c95` | Apache-2.0 | `licenses/Apache-2.0.txt`, `NOTICE.md`, `CREDITS.md` |
 | 読みモデル | `chibi-yomi`（`words.tsv` 含む） | `...\ToraSpeech\models\chibi-yomi\` | version 0.1.0 / step 9000 / config source commit `339d72e56eb32a6aafcf0d055e4b6f154f87c360` / HF repo sha `d76d99c3c193db5bdd3086cb1723e80fb70749fd` | Apache-2.0 | `licenses/Apache-2.0.txt`, `NOTICE.md`, `CREDITS.md` |
 | ASRモデル | `chibi-asr`（float32 Python） | `...\ToraSpeech\models\chibi-asr\` | version 0.1.0 / config source commit `dc7c40d7f9cf8944f592e74a3b016e8479cb682c` / HF repo sha `bee9f64dd4298ae1edae0ddcab22ff058512387f` | Apache-2.0 | `licenses/Apache-2.0.txt`, `NOTICE.md`, `CREDITS.md` |

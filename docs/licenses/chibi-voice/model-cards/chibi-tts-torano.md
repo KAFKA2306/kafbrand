@@ -12,7 +12,7 @@ base_model: simulacra-inc/chibi-tts
 
 # chibi-tts-torano（同梱用モデルカード写し）
 
-> 出典: ローカル `C:\Users\100ca\.local\chibi-voice\ToraSpeech\docs\torano_model_card.md`（sha256 `46d3d8035604493f...`、2026-12-23 確認）を基にした同梱用写し。上流リポジトリ `tlano-z/ToraSpeech` main commit `0da909e4e908215d016e9a59d1ab8e42f0f38a28` の同名ファイルと一致（改行除く）。Hugging Face `tlano/chibi-tts-torano`（repo sha `1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0`、2026-12-23 取得）の README は本カードとほぼ同内容で、ToraSpeech 利用節と Python 利用節の順序が異なる。権利・利用条件の一次情報は下記の上流 URL と `config.json` を正とする。
+> 出典: ローカル `<LOCAL_CHIBI_VOICE>\ToraSpeech\docs\torano_model_card.md`（sha256 `46d3d8035604493f...`、2026-12-23 確認）を基にした同梱用写し。上流リポジトリ `tlano-z/ToraSpeech` main commit `0da909e4e908215d016e9a59d1ab8e42f0f38a28` の同名ファイルと一致（改行除く）。Hugging Face `tlano/chibi-tts-torano`（repo sha `1e79e7cfd78126bb22f2d6375e65f4ef5cbd86d0`、2026-12-23 取得）の README は本カードとほぼ同内容で、ToraSpeech 利用節と Python 利用節の順序が異なる。権利・利用条件の一次情報は下記の上流 URL と `config.json` を正とする。
 
 [simulacra-inc/chibi-tts](https://github.com/simulacra-inc/chibi-tts) をベースにファインチューニングし、単独話者 **`torano`** として切り出した軽量日本語 TTS モデルです（24 kHz / 約 17.3 MB / CPU 推論対応）。
 

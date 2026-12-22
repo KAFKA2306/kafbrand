@@ -10,7 +10,7 @@
 
 ## 対象 WAV の実測（2026-12-23）
 
-対象: `C:\Users\100ca\AppData\Local\Temp\opencode\chibi-tts-min\cue_1..5.wav`
+対象: `<TEMP>\opencode\chibi-tts-min\cue_1..5.wav`
 
 | ファイル | RIFFチャンク | fmt（audio_format, channels, sample_rate, byte_rate, block_align, bits） | SHA-256 |
 |---|---|---|---|
@@ -24,10 +24,10 @@
 
 ## ローカル環境のデコーダ有無
 
-- `C:\Users\100ca\.local\chibi-voice\ToraSpeech\.venv\Lib\site-packages` に `silentcipher` / `watermark` / `cipher` を含むディレクトリ・dist-info は無し。`importlib.util.find_spec("silentcipher")` は `None`。
+- `<LOCAL_CHIBI_VOICE>\ToraSpeech\.venv\Lib\site-packages` に `silentcipher` / `watermark` / `cipher` を含むディレクトリ・dist-info は無し。`importlib.util.find_spec("silentcipher")` は `None`。
 - `chibi_tts` / `chibi_asr` / `chibi_yomi` の site-packages 配布物（.py/.md/.txt）に `silentcipher` / `watermark` の記述なし。
-- `C:\Users\100ca\.local\chibi-voice\web\node_modules\chibi-runtime` に `silentcipher` / `watermark` の記述なし。
-- `C:\Users\100ca\AppData\Local\uv\cache`、`C:\Users\100ca\.cache\huggingface` に silentcipher / watermark 関連パッケージは無し（uv cache で一致したのは無関係な `pymupdf_util_watermark.py` のみ）。
+- `<LOCAL_CHIBI_VOICE>\web\node_modules\chibi-runtime` に `silentcipher` / `watermark` の記述なし。
+- `<LOCAL_UV_CACHE>`、`<LOCAL_HF_CACHE>` に silentcipher / watermark 関連パッケージは無し（uv cache で一致したのは無関係な `pymupdf_util_watermark.py` のみ）。
 - 当該 venv は uv 管理で `pip` モジュールが入っていない（`python -m pip` は `No module named pip`）。
 
 ## PyPI `silentcipher` の導入可否（インストールはしていない）
