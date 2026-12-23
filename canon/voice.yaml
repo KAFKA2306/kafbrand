@@ -1,0 +1,39 @@
+schema_version: "0.1"
+status: draft
+language: ja
+# 仮の声（オーナー決定 2026-12-23）: chibi-tts-torano の基本版 torano。高低・抑揚の調整版は指定なし。
+reference_voice:
+  name: ""
+  url: ""
+  permission_mode: style_reference_only   # style_reference_only | licensed_derivative
+  consent_evidence_ref: ""                # private ledger reference only
+  notes: "実在の声・声優を参照しない。仮の声は合成モデル torano（tts_voice 参照）。"
+tts_voice:
+  voice_status: provisional
+  engine: "chibi-tts"
+  model: "chibi-tts-torano"
+  model_version: "0.1.0"
+  speaker_id: "torano"
+  adjustments: none
+  rights_ledger_asset_id: "asset_chibi_tts_torano_model_001"
+target_traits:
+  pitch: ""
+  speed: ""
+  age_impression: ""
+  brightness: ""
+  calmness: ""
+  breathiness: ""
+  accent: ""
+  emotional_range: ""
+allowed_styles: [neutral, calm, happy, surprised, shy, thinking, apologetic, excited]
+prohibited_imitations: true
+pronunciation_dictionary: pronunciation.tsv
+evaluation:
+  min_intelligibility: ""
+  max_cer_strict: null
+  target_rtfx_cpu: null
+  holdout_manifest: evals/voice/manifest.jsonl
+disclosure:
+  synthetic_voice_notice: true
+  credit_text: "Generated with chibi-tts-torano (Apache-2.0)"
+notes: "仮の声の正本。生成音声の来歴（seed・workflow 版など）は generated-audio-provenance に記録し、ここには置かない。"

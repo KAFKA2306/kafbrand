@@ -7,6 +7,14 @@ reference_voice:
   permission_mode: style_reference_only   # style_reference_only | licensed_derivative
   consent_evidence_ref: ""                # private ledger reference only
   notes: ""
+tts_voice:                                # 使用する TTS モデルと話者（正本の声の実体）
+  voice_status: provisional               # provisional（仮）| approved
+  engine: ""                              # e.g. chibi-tts
+  model: ""                               # e.g. chibi-tts-torano
+  model_version: ""                       # e.g. 0.1.0
+  speaker_id: ""                          # モデル内の話者名（e.g. torano）
+  adjustments: none                       # none（基本版）| 調整版の内容。未指定は none
+  rights_ledger_asset_id: ""              # rights/chibi-voice-ledger-v0.yaml 等の asset_id
 target_traits:
   pitch: ""
   speed: ""
