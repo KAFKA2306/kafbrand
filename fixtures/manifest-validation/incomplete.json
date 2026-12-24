@@ -1,0 +1,8 @@
+{
+  "rights_records": [{"asset_id":"rights_demo_001"}],
+  "manifest_entries": [{
+    "id":"asset_demo_001",
+    "rights_record_id":"rights_missing",
+    "provenance": {"tool":"generator", "model":"model-demo"}
+  }]
+}

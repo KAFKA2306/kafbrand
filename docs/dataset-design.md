@@ -45,7 +45,20 @@ adapters/                      # ランタイム・レンダラー・配信先�
 
 ### アセットマニフェスト最小項目
 
-`id, domain, type, path, sha256, license_tag, privacy, status, split, provenance, created_at, updated_at, notes`
+`id, domain, type, path, sha256, license_tag, rights_record_id, privacy, status, split, provenance, created_at, updated_at, notes`
+
+`rights_record_id` は `rights/ledger.yaml` の `entries[].asset_id` を指す単一 ID とする。検証時に参照先がちょうど1件あることを要求し、未登録・重複を失敗にする。`license_tag` は表示用タグであり参照キーには使わない。provenance は全 asset で `source_asset, author, tool, model, version, seed, prompt, workflow, human_edits` を記録し、該当しない値は空欄にせず `none` または `not_applicable` と明記する。これは権利承認を意味しない。
+
+現在の bot/use profile を横断する代表評価例（値の決定ではなく、固定テスト設計案）:
+
+| Profile | Inspectable task | Artifact | Pass criterion |
+|---|---|---|---|
+| bot | 同一の短い挨拶入力を受け、bot の許可済み action と禁止境界を守って応答する | 入力、選択 action、出力テキスト、profile ID を含む JSONL event | action が `allowed_actions` に含まれ、禁止 action がなく、出力が固定 assertion を満たす |
+| use | web 出力対象で同一 utterance を text と音声イベントへ渡す | `UtteranceEvent` JSON と生成物 manifest entry | schema 検証成功、対象が `output_targets` に含まれ、rights/provenance gate が通る |
+
+例は profile の構造が示す役割（bot の action boundary、use の interaction/output target）に沿う。bot/use の owner-only 値はここで確定しない。
+
+最小 fail-closed check は `scripts/validate_manifest_rights.py` で、`fixtures/manifest-validation/complete.json` が通り `incomplete.json` が失敗することを確認する。rights link は一致する rights `asset_id` が厳密に1件であること、provenance 9項目が非空であることを確認する。全体のゲートは `python scripts/validate_repo.py`（PR ごとに `.github/workflows/validate.yml` で実行）が行い、JSON/YAML の parse、`schemas/` への適合、`canon/voice.yaml` と権利台帳・来歴の相互参照、配布スコープの sha256 一致を検査する。
 
 - `privacy`: `public` | `internal` | `local_only`
 - `status`: `draft` | `review` | `approved` | `deprecated`
