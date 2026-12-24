@@ -1,0 +1,50 @@
+# 入力のダミー（パスの説明だけ）。実画像・実パス・実プロンプトは置かない（AGENTS.md）。
+# 各 file は ComfyUI の input ディレクトリ内のファイル名。REPLACE_ で始める。
+# キーは workflow.api.json の "INPUT <name>" と一致させる（scripts/validate_repo.py が検査する）。
+schema_version: "0.1"
+status: template
+inputs:
+  base_body_front:
+    file: "REPLACE_base_body_front.png"
+    role: "素体の正面（立ち絵）。登録済みの素体で、rights ledger の asset_id を持つもの"
+    rights_ledger_asset_id: "REPLACE_ME"
+    channel: "RGB（透過の要否は未確認）"
+  base_body_back:
+    file: "REPLACE_base_body_back.png"
+    role: "素体の振り向き（背面）。存在しない場合、振り向き出力は作らない（UNVERIFIED: 背面素体の有無）"
+    rights_ledger_asset_id: "REPLACE_ME"
+    channel: "RGB（透過の要否は未確認）"
+  costume_mask_front:
+    file: "REPLACE_costume_mask_front.png"
+    role: "正面の服の領域。顔・口・髪を含まないこと（口は口形差分で扱う）"
+    rights_ledger_asset_id: "REPLACE_ME"
+    channel: "alpha（白が変更領域）"
+  costume_mask_back:
+    file: "REPLACE_costume_mask_back.png"
+    role: "振り向き時に見える裏地の領域"
+    rights_ledger_asset_id: "REPLACE_ME"
+    channel: "alpha（白が変更領域）"
+  mouth_mask:
+    file: "REPLACE_mouth_mask.png"
+    role: "口の領域。口形差分で変えてよい範囲。外側は素体のまま残す"
+    rights_ledger_asset_id: "REPLACE_ME"
+    channel: "alpha（白が変更領域）"
+  mouth_reference_normal:
+    file: "REPLACE_mouth_reference_normal.png"
+    role: "通常口の口形（口の領域と同じ大きさで切り出す）。kafbrand canon の口形表に従う"
+    rights_ledger_asset_id: "REPLACE_ME"
+    channel: "RGB"
+  mouth_reference_discovery:
+    file: "REPLACE_mouth_reference_discovery.png"
+    role: "発見口の口形（口の領域と同じ大きさで切り出す）。kafbrand canon の口形表に従う"
+    rights_ledger_asset_id: "REPLACE_ME"
+    channel: "RGB"
+params:
+  # workflow.api.json の値と対応する。REPLACE_ の値は実行前に決める。
+  front_prompt: "REPLACE_front_costume_prompt"
+  turn_prompt: "REPLACE_turn_lining_prompt"
+  front_seed: "REPLACE_ME (integer)"
+  turn_seed: "REPLACE_ME (integer)"
+  denoise: "0.5（初期値・未検証）"
+  mouth_x: "REPLACE_ME (integer; 口の左上の x。未決)"
+  mouth_y: "REPLACE_ME (integer; 口の左上の y。未決)"

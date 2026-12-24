@@ -1,0 +1,51 @@
+# AI生成画像（ComfyUI 衣装・口形テンプレートの出力）の来歴テンプレート v0.1
+# 記入後、schemas/generated-image-provenance.schema.json で検証する（python scripts/validate_repo.py）。
+# 1出力1 asset。素体・マスク・口形の元の実ファイルは公開 repo に置かない（AGENTS.md）。
+# 未確認の値を確認済みと書かない。未確認は UNVERIFIED と書く。
+# output_role: front | turn | mouth_normal | mouth_discovery
+# 口形差分（mouth_*）は生成を使わずマスク合成で作るため、model 系の項目は none と書く。
+# sha256 の項目は 64 桁の小文字 hex、使わない項目は none。
+schema_version: "0.1"
+notes: "テンプレートの値は例。実出力は REPLACE_ME を埋めてから schema で検証する。"
+assets:
+  - asset_id: "REPLACE_ME"                       # manifest の id と一致させる
+    output_role: "front"                         # front | turn | mouth_normal | mouth_discovery
+    base_asset_id: "REPLACE_ME"                  # 素体の rights ledger asset_id（front は素体、mouth_* は front 出力の asset_id）
+    base_image_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    mask_asset_id: "REPLACE_ME"                  # 服または口のマスクの識別子（非公開側で管理）
+    mask_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    model_name: "Z-Image-Turbo"                  # mouth_* は none
+    model_file: "z_image_turbo_bf16.safetensors" # mouth_* は none。Comfy-Org 配布の版を書く
+    model_file_sha256: "0000000000000000000000000000000000000000000000000000000000000000"  # 実ファイルの sha256（計算してから記入）
+    model_version_or_commit: "REPLACE_ME"        # 例: Tongyi-MAI/Z-Image-Turbo @ f332072aa78be7aecdf3ee76d5c247082da564a6 / Comfy-Org/z_image_turbo @ 6fc90a3b1b653e935a0d175e260736de25b84df5
+    text_encoder_file: "qwen_3_4b.safetensors"   # mouth_* は none
+    text_encoder_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    vae_file: "ae.safetensors"                   # mouth_* は none。ライセンスは rights ledger の保留事項を参照
+    vae_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    lora_name: "none"                            # 使わない場合は none
+    lora_sha256: "none"
+    workflow_file: "templates/comfyui/live2d-costume/workflow.api.json"
+    workflow_sha256: "0000000000000000000000000000000000000000000000000000000000000000"  # sha256sum で記入
+    workflow_version: "REPLACE_ME"               # 例: git の commit SHA（workflow ファイルを変えた時点）
+    comfyui_version: "0.50.0"                    # 実際に使った版。WSL の ~/ComfyUI の commit も併記する（notes）
+    prompt: "REPLACE_ME"                         # 全文。mouth_* は none
+    negative_prompt: "REPLACE_ME"                # 空なら空文字
+    seed: 0                                      # front / turn のみ。mouth_* は書かない（スキーマで条件付き必須）
+    steps: 8                                     # front / turn のみ
+    cfg: 1.0                                     # front / turn のみ
+    sampler_name: "euler"                        # front / turn のみ
+    scheduler: "simple"                          # front / turn のみ
+    denoise: 0.5                                 # front / turn のみ。値は未検証の初期値
+    width: 1024                                  # 出力の画素数（例）
+    height: 1024
+    generated_at: "2000-01-01T00:00:00+00:00"
+    generator_tool: "ComfyUI"
+    output_path: "REPLACE_ME"                    # 非公開側のパス。公開 repo には書かない
+    output_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    human_edits: "REPLACE_ME"                    # なしなら none
+    decision: "rejected"                         # accepted | rejected（採用・却下を残す）
+    decision_reason: "REPLACE_ME"
+    license_tag: "REPLACE_ME"                    # 例: 権利確認後に決める。未確認なら UNVERIFIED
+    rights_ledger_asset_id: "REPLACE_ME"         # rights/ の asset_id（1件だけ一致）
+    intended_uses: ["REPLACE_ME"]                # 例: 公開 / 配布 / 学習（可否を明記）
+    notes: "REPLACE_ME"

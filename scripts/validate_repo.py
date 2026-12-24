@@ -134,6 +134,135 @@ def check_manifest_fixtures():
     check(bool(module.validate(incomplete)), "manifest fixture incomplete.json fails closed")
 
 
+# ComfyUI 出力テンプレート（templates/comfyui/live2d-costume）の構造検査。
+# 値は ComfyUI 0.50.0 のノード定義（nodes.py / comfy_extras/nodes_mask.py）と照合した最小集合。
+# 型: None = リテラル入力、文字列 = そのノードの出力型のリンクが必須。
+COMFY_NODES = {
+    "LoadImage": {"inputs": {"image": None}, "outputs": ["IMAGE", "MASK"]},
+    "LoadImageMask": {"inputs": {"image": None, "channel": None}, "outputs": ["MASK"]},
+    "UNETLoader": {"inputs": {"unet_name": None, "weight_dtype": None}, "outputs": ["MODEL"]},
+    "CLIPLoader": {"inputs": {"clip_name": None, "type": None}, "outputs": ["CLIP"]},
+    "VAELoader": {"inputs": {"vae_name": None}, "outputs": ["VAE"]},
+    "CLIPTextEncode": {"inputs": {"text": None, "clip": "CLIP"}, "outputs": ["CONDITIONING"]},
+    "VAEEncode": {"inputs": {"pixels": "IMAGE", "vae": "VAE"}, "outputs": ["LATENT"]},
+    "KSampler": {
+        "inputs": {
+            "model": "MODEL", "seed": None, "steps": None, "cfg": None, "sampler_name": None,
+            "scheduler": None, "positive": "CONDITIONING", "negative": "CONDITIONING",
+            "latent_image": "LATENT", "denoise": None,
+        },
+        "outputs": ["LATENT"],
+    },
+    "VAEDecode": {"inputs": {"samples": "LATENT", "vae": "VAE"}, "outputs": ["IMAGE"]},
+    "ImageCompositeMasked": {
+        "inputs": {"destination": "IMAGE", "source": "IMAGE", "x": None, "y": None, "mask": "MASK"},
+        "outputs": ["IMAGE"],
+    },
+    "SaveImage": {"inputs": {"images": "IMAGE", "filename_prefix": None}, "outputs": []},
+}
+REQUIRED_OUTPUT_PREFIXES = {
+    "live2d_costume/front", "live2d_costume/turn",
+    "live2d_costume/mouth_normal", "live2d_costume/mouth_discovery",
+}
+
+
+def is_link(value):
+    return isinstance(value, list) and len(value) == 2 and isinstance(value[0], str) and isinstance(value[1], int)
+
+
+def check_image_provenance():
+    schema_path = SCHEMAS / "generated-image-provenance.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    try:
+        jsonschema.Draft202012Validator.check_schema(schema)
+        schema_ok, schema_detail = True, []
+    except jsonschema.SchemaError as exc:
+        schema_ok, schema_detail = False, [str(exc.message)]
+    check(schema_ok, f"{rel(schema_path)} is a valid draft 2020-12 schema", schema_detail)
+
+    template = ROOT / "templates/distribution/generated-image-provenance.template.yaml"
+    errors = schema_errors(load_yaml(template), "generated-image-provenance.schema.json")
+    check(not errors, f"{rel(template)} matches generated-image-provenance.schema.json", errors)
+    workflow_ref = [a.get("workflow_file") for a in load_yaml(template)["assets"]]
+    missing = [w for w in workflow_ref if not (ROOT / str(w)).is_file()]
+    check(not missing, "generated-image-provenance template workflow_file exists in repository", missing)
+
+
+def check_comfy_workflow(ledger_entries):
+    base = ROOT / "templates/comfyui/live2d-costume"
+    graph = json.loads((base / "workflow.api.json").read_text(encoding="utf-8"))
+    example = load_yaml(base / "inputs.example.yaml")["inputs"]
+    problems = []
+    classes = {}
+    for node_id, node in graph.items():
+        ct = node.get("class_type")
+        if ct not in COMFY_NODES:
+            problems.append(f"node {node_id}: unknown class_type {ct!r}")
+        else:
+            classes[node_id] = ct
+
+    titled_inputs = {}
+    for node_id, node in graph.items():
+        ct = node.get("class_type")
+        if ct not in COMFY_NODES:
+            continue
+        spec = COMFY_NODES[ct]["inputs"]
+        inputs = node.get("inputs", {})
+        for name in spec:
+            if name not in inputs:
+                problems.append(f"node {node_id} ({ct}): missing input {name}")
+        for name, value in inputs.items():
+            if is_link(value):
+                src, slot = value
+                if src not in classes:
+                    problems.append(f"node {node_id}.{name}: link to missing node {src}")
+                    continue
+                outputs = COMFY_NODES[classes[src]]["outputs"]
+                if slot >= len(outputs):
+                    problems.append(f"node {node_id}.{name}: node {src} ({classes[src]}) has no output {slot}")
+                    continue
+                expected = spec.get(name)
+                if expected is None:
+                    problems.append(f"node {node_id}.{name}: literal input is linked from node {src}")
+                elif outputs[slot] != expected:
+                    problems.append(f"node {node_id}.{name}: expects {expected}, node {src} gives {outputs[slot]}")
+            elif isinstance(spec.get(name), str):
+                problems.append(f"node {node_id}.{name}: expects a {spec[name]} link")
+        if ct in {"LoadImage", "LoadImageMask"}:
+            title = node.get("_meta", {}).get("title", "")
+            if not title.startswith("INPUT "):
+                problems.append(f"node {node_id}: image input title must start with 'INPUT '")
+            else:
+                titled_inputs[title[len("INPUT "):]] = inputs.get("image")
+            if not str(inputs.get("image", "")).startswith("REPLACE_"):
+                problems.append(f"node {node_id}: image must be a REPLACE_ placeholder (no real material in repository)")
+        if ct in {"UNETLoader", "CLIPLoader", "VAELoader"}:
+            filename = inputs.get("unet_name") or inputs.get("clip_name") or inputs.get("vae_name")
+            notes = [str(e.get("notes", "")) for e in ledger_entries]
+            if not any(filename in n for n in notes):
+                problems.append(f"node {node_id}: model file {filename} is not recorded in any rights ledger entry")
+
+    check(not problems, "comfyui live2d-costume workflow: nodes, links, types, placeholders and model rights", problems)
+
+    example_problems = []
+    if set(titled_inputs) != set(example):
+        example_problems.append(f"workflow INPUT titles {sorted(titled_inputs)} != inputs.example.yaml keys {sorted(example)}")
+    for name, spec in example.items():
+        file_value = spec.get("file", "")
+        if not str(file_value).startswith("REPLACE_"):
+            example_problems.append(f"inputs.example.yaml {name}: file must be a REPLACE_ placeholder")
+        if name in titled_inputs and titled_inputs[name] != file_value:
+            example_problems.append(f"inputs.example.yaml {name}: file differs from workflow image value")
+    check(not example_problems, "comfyui inputs.example.yaml matches workflow INPUT nodes (placeholders only)", example_problems)
+
+    prefixes = {
+        n["inputs"]["filename_prefix"]
+        for n in graph.values() if n.get("class_type") == "SaveImage"
+    }
+    missing_outputs = sorted(REQUIRED_OUTPUT_PREFIXES - prefixes)
+    check(not missing_outputs, "comfyui workflow saves front, turn and both mouth variants", missing_outputs)
+
+
 def main():
     check_parse()
     ledger_entries = check_rights_ledgers()
@@ -141,6 +270,8 @@ def main():
     check_provenance(ledger_entries)
     check_distribution_hashes()
     check_manifest_fixtures()
+    check_image_provenance()
+    check_comfy_workflow(ledger_entries)
     if failures:
         print(f"\n{len(failures)} check(s) failed")
         return 1

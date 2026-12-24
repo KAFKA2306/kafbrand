@@ -1,0 +1,97 @@
+# ComfyUI 基盤モデルの権利台帳 v0（draft）
+# 対象: live2d-costume テンプレートが読み込む重み（templates/comfyui/live2d-costume/workflow.api.json）
+# 確認日: 2026-12-25。確認方法は各 notes に書く（検索の要約ではなく、model card メタデータ・LICENSE 原典・ファイルのサイズと sha256）。
+# 注意: status は draft。オーナーの利用承認までは、生成物の公開・配布・学習に使わない。
+#       commercial_allowed: false は「未承認のため保留」の意味。権利者の判断ではない。
+schema_version: "0.1"
+status: draft
+entries:
+  - asset_id: "asset_comfy_z_image_turbo_unet_bf16_001"
+    domain: other
+    source_url: "https://huggingface.co/Comfy-Org/z_image_turbo"
+    rights_holder: "Tongyi-MAI（上流 Z-Image-Turbo）/ Comfy-Org（再配布版）"
+    license_type: "Apache-2.0（model card メタデータのみ。LICENSE ファイルは上流・再配布版ともリポジトリに無い: UNVERIFIED）"
+    allowed_uses: []
+    prohibited_uses: []
+    derivative_allowed: "unknown"
+    commercial_allowed: false
+    credit_text: ""
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: "AI生成画像の来歴は generated-image-provenance に記録"
+    voice_impersonation_guard: []
+    status: draft
+    notes: 'file=split_files/diffusion_models/z_image_turbo_bf16.safetensors; size_bytes=12309866400; sha256=2407613050b809ffdff18a4ac99af83ea6b95443ecebdf80e064a79c825574a6; repo=Comfy-Org/z_image_turbo @ 6fc90a3b1b653e935a0d175e260736de25b84df5（card license: apache-2.0）; upstream=Tongyi-MAI/Z-Image-Turbo @ f332072aa78be7aecdf3ee76d5c247082da564a6（card license: apache-2.0、gated: false）; 上流 card の VRAM 記述は "fits comfortably within 16G VRAM consumer devices"（実測なし）; 上流 README の LICENSE 参照は無く、LICENSE は 404（main）; 上流の重み形式は diffusers（transformer/）で、Comfy-Org 版との同一性は UNVERIFIED'
+    purchase_status: "not_applicable"
+    confirmed_date: "2026-12-25"
+    price_jpy: 0
+    credit_required: "unknown"
+    credit_placement: "unknown"
+    redistribution_allowed: "unknown"
+    modification_allowed: "unknown"
+    modification_conditions: ""
+    ai_training: "unknown"
+    exclusive: false
+    platforms:
+      - comfyui_local
+
+  - asset_id: "asset_comfy_qwen3_4b_text_encoder_001"
+    domain: other
+    source_url: "https://huggingface.co/Comfy-Org/z_image_turbo"
+    rights_holder: "Qwen team（上流 Qwen/Qwen3-4B）/ Comfy-Org（再配布版）"
+    license_type: "Apache-2.0（上流 Qwen/Qwen3-4B の LICENSE 原典を確認: Apache License Version 2.0）"
+    allowed_uses: []
+    prohibited_uses: []
+    derivative_allowed: "unknown"
+    commercial_allowed: false
+    credit_text: ""
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: "AI生成画像の来歴は generated-image-provenance に記録"
+    voice_impersonation_guard: []
+    status: draft
+    notes: 'file=split_files/text_encoders/qwen_3_4b.safetensors; size_bytes=8044982048; sha256=6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a; repo=Comfy-Org/z_image_turbo @ 6fc90a3b1b653e935a0d175e260736de25b84df5（card license: apache-2.0）; upstream=Qwen/Qwen3-4B @ 1cfa9a7208912126459214e8b04321603b3df60c（LICENSE 原典確認済み。card license: apache-2.0）; 再配布版と上流重みの同一性は UNVERIFIED（sha 比較なし）; ComfyUI の CLIPLoader type は lumina2 を指定（WSL の ComfyUI 0.50.0 の nodes.py で確認）'
+    purchase_status: "not_applicable"
+    confirmed_date: "2026-12-25"
+    price_jpy: 0
+    credit_required: "unknown"
+    credit_placement: "unknown"
+    redistribution_allowed: "unknown"
+    modification_allowed: "unknown"
+    modification_conditions: ""
+    ai_training: "unknown"
+    exclusive: false
+    platforms:
+      - comfyui_local
+
+  - asset_id: "asset_comfy_flux_ae_vae_001"
+    domain: other
+    source_url: "https://huggingface.co/Comfy-Org/z_image_turbo"
+    rights_holder: "Black Forest Labs（FLUX.1 の VAE）/ Comfy-Org（再配布版）"
+    license_type: "UNVERIFIED（同一バイト列が FLUX.1-dev（license_name: flux-1-dev-non-commercial-license）と FLUX.1-schnell（license: apache-2.0）の両方に存在。どちらの条件が適用されるか未確認）"
+    allowed_uses: []
+    prohibited_uses: []
+    derivative_allowed: "unknown"
+    commercial_allowed: false
+    credit_text: ""
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: "AI生成画像の来歴は generated-image-provenance に記録"
+    voice_impersonation_guard: []
+    status: draft
+    notes: 'file=split_files/vae/ae.safetensors; size_bytes=335304388; sha256=afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38; 同じ sha256 が black-forest-labs/FLUX.1-schnell（ae.safetensors、card license: apache-2.0）と black-forest-labs/FLUX.1-dev（ae.safetensors、card license: other / flux-1-dev-non-commercial-license）にある; 両 repo とも gated のため LICENSE 本文は取得できず UNVERIFIED; Comfy-Org 版の card は apache-2.0 と表示; 商用利用は、この ambiguity を解消するまで保留（オーナー判断: 代替 VAE の検討を含む）'
+    purchase_status: "not_applicable"
+    confirmed_date: "2026-12-25"
+    price_jpy: 0
+    credit_required: "unknown"
+    credit_placement: "unknown"
+    redistribution_allowed: "unknown"
+    modification_allowed: "unknown"
+    modification_conditions: ""
+    ai_training: "unknown"
+    exclusive: false
+    platforms:
+      - comfyui_local
