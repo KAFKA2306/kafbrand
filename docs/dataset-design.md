@@ -58,7 +58,7 @@ adapters/                      # ランタイム・レンダラー・配信先�
 
 例は profile の構造が示す役割（bot の action boundary、use の interaction/output target）に沿う。bot/use の owner-only 値はここで確定しない。
 
-最小 fail-closed check は `uv run --offline --no-project --no-python-downloads --python /usr/bin/python3 scripts/validate_manifest_rights.py fixtures/manifest-validation/complete.json` と同じコマンドで `incomplete.json` を検証する。rights link は一致する rights `asset_id` が厳密に1件であること、provenance 9項目が非空であることを確認する。
+最小 fail-closed check は `scripts/validate_manifest_rights.py` で、`fixtures/manifest-validation/complete.json` が通り `incomplete.json` が失敗することを確認する。rights link は一致する rights `asset_id` が厳密に1件であること、provenance 9項目が非空であることを確認する。全体のゲートは `python scripts/validate_repo.py`（PR ごとに `.github/workflows/validate.yml` で実行）が行い、JSON/YAML の parse、`schemas/` への適合、`canon/voice.yaml` と権利台帳・来歴の相互参照、配布スコープの sha256 一致を検査する。
 
 - `privacy`: `public` | `internal` | `local_only`
 - `status`: `draft` | `review` | `approved` | `deprecated`
