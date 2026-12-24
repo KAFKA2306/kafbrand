@@ -1,0 +1,46 @@
+# 看板キャラクター「日向はるか」の権利台帳 v0（draft）
+# 対象: docs/brand/haruka-character-design.md の設計。素材（素体、口形、服のレイヤー）はまだ無い。
+# 注意: status は draft。オーナー承認までは、公開・配布・学習・収益化に使わない。
+#       商標・著作の法的登録はオーナーの作業であり、この台帳では実施していない。
+schema_version: "0.1"
+status: draft
+entries:
+  - asset_id: "asset_kafbrand_haruka_character_design_001"
+    domain: character_2d
+    source_url: ""
+    rights_holder: "未確定（オーナー確認）"
+    license_type: "UNVERIFIED（新規制作の設計。権利の帰属と契約形態は未確認）"
+    allowed_uses: []
+    prohibited_uses:
+      - "公開・配布・学習（status が approved になるまで禁止。rights-policy 1）"
+      - "収益化（生成パイプラインの商用可否が解消されるまで禁止）"
+      - "商標・著作の法的登録（オーナー作業。この台帳では実施しない）"
+    derivative_allowed: "unknown"
+    commercial_allowed: false
+    credit_text: ""
+    consent_evidence_ref: ""
+    valid_from: ""
+    valid_until: ""
+    disclosure_policy: "AI生成素材を使う場合は、来歴（モデル、版、seed、prompt、workflow 版、人手修正）を generated-image-provenance に記録する"
+    voice_impersonation_guard: []
+    status: draft
+    notes: "設計の出典: docs/brand/haruka-character-design.md。既存記録は docs/canon-draft/identity-persona-draft.md §1（名前）、templates/canon/pronunciation.template.tsv（読み『ヒナタハルカ』は要確認）、evals/pronunciation-regression-eval-v0.tsv（brand_02_yawa_cast）のみ。見た目の基準画、性格、既存設定（characters.json）はリポジトリに無いため未確認。依存する基盤モデル（commercial_allowed: false のまま）: asset_comfy_z_image_turbo_unet_bf16_001（LICENSE 本文なし）、asset_comfy_qwen3_4b_text_encoder_001、asset_comfy_flux_ae_vae_001（商用保留）。10GB 以内の候補（UNet nvfp4、int8、テキストエンコーダ fp8、fp4）は未登録のため、取得前に登録しLICENSEを確認する。"
+    purchase_status: "not_applicable"
+    confirmed_date: "2026-12-25"
+    price_jpy: 0
+    credit_required: "unknown"
+    credit_placement: "unknown"
+    redistribution_allowed: "unknown"
+    modification_allowed: "unknown"
+    modification_conditions: ""
+    ai_training: "unknown"
+    exclusive: "unknown"
+    platforms: []
+    cubism_version: "none"
+    vrm_version: "none"
+    author_confirmation_items:
+      - "キャラクターの権利者と帰属（オーナー確認）"
+      - "夜話キャスト由来の設定を使うか。使う場合は既存キャラの権利者と許諾を登録する"
+      - "商標・著作の法的登録（オーナー作業）"
+      - "読み『ヒナタハルカ』の確定"
+      - "ComfyUI 基盤モデル3件の商用可否（rights/comfyui-base-models-ledger-v0.yaml）"

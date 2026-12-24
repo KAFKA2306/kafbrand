@@ -11,6 +11,7 @@
 | [brand-guide.md](brand-guide.md) | 色、キャラクター、声・文体、音楽、チャネル別の変えない核、開示と境界 |
 | [experience-design.md](experience-design.md) | 中心の体験（自分の手で選び、次の変化が楽しみになる）と、その設計 |
 | [comfyui-asset-spec.md](comfyui-asset-spec.md) | ComfyUI で作る素材の仕様（低 VRAM 方針、第一バッチ、来歴、権利、検証） |
+| [haruka-character-design.md](haruka-character-design.md) | 看板キャラ（日向はるか）の設計下書き。見た目、意外さ、操作の体験、VRAM 上限（10GB）、権利 |
 
 ## この増分で決めたこと・決めていないこと
 
