@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/KAFKA2306/kafbrand/schemas/generated-image-provenance.schema.json",
+  "title": "kafbrand generated image provenance",
+  "description": "AI生成画像（ComfyUI の衣装・口形テンプレートの出力）の来歴レコード。テンプレートがこのスキーマに適合する。生成を使わない出力（マスク合成による口形差分）は model 系の項目に none を書く。",
+  "type": "object",
+  "required": ["schema_version", "assets"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "0.1"},
+    "notes": {"type": "string"},
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/asset"}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sha256_or_none": {"type": "string", "pattern": "^([0-9a-f]{64}|none)$"},
+    "asset": {
+      "type": "object",
+      "required": [
+        "asset_id",
+        "output_role",
+        "base_asset_id",
+        "base_image_sha256",
+        "mask_asset_id",
+        "mask_sha256",
+        "model_name",
+        "model_file",
+        "model_file_sha256",
+        "model_version_or_commit",
+        "text_encoder_file",
+        "text_encoder_sha256",
+        "vae_file",
+        "vae_sha256",
+        "lora_name",
+        "lora_sha256",
+        "workflow_file",
+        "workflow_sha256",
+        "workflow_version",
+        "comfyui_version",
+        "prompt",
+        "negative_prompt",
+        "width",
+        "height",
+        "generated_at",
+        "generator_tool",
+        "output_path",
+        "output_sha256",
+        "human_edits",
+        "decision",
+        "decision_reason",
+        "license_tag",
+        "rights_ledger_asset_id",
+        "intended_uses"
+      ],
+      "properties": {
+        "asset_id": {"type": "string", "minLength": 1},
+        "output_role": {"type": "string", "enum": ["front", "turn", "mouth_normal", "mouth_discovery"]},
+        "base_asset_id": {"type": "string", "minLength": 1},
+        "base_image_sha256": {"$ref": "#/$defs/sha256"},
+        "mask_asset_id": {"type": "string", "minLength": 1},
+        "mask_sha256": {"$ref": "#/$defs/sha256"},
+        "model_name": {"type": "string", "minLength": 1},
+        "model_file": {"type": "string", "minLength": 1},
+        "model_file_sha256": {"$ref": "#/$defs/sha256_or_none"},
+        "model_version_or_commit": {"type": "string", "minLength": 1},
+        "text_encoder_file": {"type": "string", "minLength": 1},
+        "text_encoder_sha256": {"$ref": "#/$defs/sha256_or_none"},
+        "vae_file": {"type": "string", "minLength": 1},
+        "vae_sha256": {"$ref": "#/$defs/sha256_or_none"},
+        "lora_name": {"type": "string", "minLength": 1},
+        "lora_sha256": {"$ref": "#/$defs/sha256_or_none"},
+        "workflow_file": {"type": "string", "minLength": 1},
+        "workflow_sha256": {"$ref": "#/$defs/sha256"},
+        "workflow_version": {"type": "string", "minLength": 1},
+        "comfyui_version": {"type": "string", "minLength": 1},
+        "prompt": {"type": "string"},
+        "negative_prompt": {"type": "string"},
+        "seed": {"type": "integer", "minimum": 0},
+        "steps": {"type": "integer", "minimum": 1},
+        "cfg": {"type": "number", "minimum": 0},
+        "sampler_name": {"type": "string", "minLength": 1},
+        "scheduler": {"type": "string", "minLength": 1},
+        "denoise": {"type": "number", "minimum": 0, "maximum": 1},
+        "composite_x": {"type": "integer", "minimum": 0},
+        "composite_y": {"type": "integer", "minimum": 0},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "generated_at": {"type": "string", "format": "date-time"},
+        "generator_tool": {"type": "string", "minLength": 1},
+        "output_path": {"type": "string", "minLength": 1},
+        "output_sha256": {"$ref": "#/$defs/sha256"},
+        "human_edits": {"type": "string"},
+        "decision": {"type": "string", "enum": ["accepted", "rejected"]},
+        "decision_reason": {"type": "string", "minLength": 1},
+        "license_tag": {"type": "string", "minLength": 1},
+        "rights_ledger_asset_id": {"type": "string", "minLength": 1},
+        "intended_uses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "notes": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"output_role": {"enum": ["front", "turn"]}}, "required": ["output_role"]},
+          "then": {"required": ["seed", "steps", "cfg", "sampler_name", "scheduler", "denoise"]}
+        },
+        {
+          "if": {"properties": {"output_role": {"enum": ["mouth_normal", "mouth_discovery"]}}, "required": ["output_role"]},
+          "then": {"required": ["composite_x", "composite_y"]}
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

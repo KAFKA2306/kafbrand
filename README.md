@@ -16,10 +16,11 @@
 docs/                  共通方針・データセット設計・権利ポリシー・音声ライセンス束（docs/licenses/chibi-voice/）
 templates/canon/       正本テンプレート（identity / world / persona / voice / visual / brand / viseme map / bot・use profile）
 templates/rights/      権利・同意台帳テンプレート（ledger.template.yaml）
-templates/distribution/ AI生成音声の来歴テンプレート
-schemas/               JSON Schema（データセット manifest / 権利台帳 / 発話イベント / 生成音声の来歴）
+templates/distribution/ AI生成音声・画像の来歴テンプレート
+templates/comfyui/     ComfyUI テンプレート（live2d-costume: 衣装・口形の骨組み。詳細は同ディレクトリの README.md）
+schemas/               JSON Schema（データセット manifest / 権利台帳 / 発話イベント / 生成音声・画像の来歴）
 canon/                 公開正本（voice.yaml のみ。他は未確定）
-rights/                権利台帳の実体（chibi-voice-ledger-v0.yaml、kit-ledger-proposals-v0.yaml）
+rights/                権利台帳の実体（chibi-voice-ledger-v0.yaml、kit-ledger-proposals-v0.yaml、comfyui-base-models-ledger-v0.yaml）
 adapters/              ランタイム・レンダラー・配信先の交換可能な接続定義
 datasets/              公開データセットの配置ルール（生データは置かない）
 evals/                 固定評価セットと受け入れ基準のルール
@@ -33,7 +34,7 @@ scripts/               検証スクリプト（validate_repo.py が全体ゲー�
 python scripts/validate_repo.py
 ```
 
-JSON/YAML の parse、`schemas/` への適合、`canon/voice.yaml` の権利台帳参照、来歴の sha256 と権利台帳の一致、配布スコープの sha256 とファイルの一致を検査する。1つでも失敗したら学習・公開に進まない。PR では `.github/workflows/validate.yml` で同じ検査を実行する。
+JSON/YAML の parse、`schemas/` への適合、`canon/voice.yaml` の権利台帳参照、来歴の sha256 と権利台帳の一致、配布スコープの sha256 とファイルの一致を検査する。ComfyUI テンプレートは、ノード定義・リンクの型・プレースホルダのみの入力・基盤モデルの権利台帳への記録を検査する。1つでも失敗したら学習・公開に進まない。PR では `.github/workflows/validate.yml` で同じ検査を実行する。
 
 ## Core rules
 

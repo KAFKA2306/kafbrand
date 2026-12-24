@@ -1,0 +1,159 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "_meta": {"title": "INPUT base_body_front"},
+    "inputs": {"image": "REPLACE_base_body_front.png"}
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "_meta": {"title": "INPUT base_body_back"},
+    "inputs": {"image": "REPLACE_base_body_back.png"}
+  },
+  "3": {
+    "class_type": "LoadImageMask",
+    "_meta": {"title": "INPUT costume_mask_front"},
+    "inputs": {"image": "REPLACE_costume_mask_front.png", "channel": "alpha"}
+  },
+  "4": {
+    "class_type": "LoadImageMask",
+    "_meta": {"title": "INPUT costume_mask_back"},
+    "inputs": {"image": "REPLACE_costume_mask_back.png", "channel": "alpha"}
+  },
+  "5": {
+    "class_type": "LoadImageMask",
+    "_meta": {"title": "INPUT mouth_mask"},
+    "inputs": {"image": "REPLACE_mouth_mask.png", "channel": "alpha"}
+  },
+  "6": {
+    "class_type": "LoadImage",
+    "_meta": {"title": "INPUT mouth_reference_normal"},
+    "inputs": {"image": "REPLACE_mouth_reference_normal.png"}
+  },
+  "7": {
+    "class_type": "LoadImage",
+    "_meta": {"title": "INPUT mouth_reference_discovery"},
+    "inputs": {"image": "REPLACE_mouth_reference_discovery.png"}
+  },
+  "10": {
+    "class_type": "UNETLoader",
+    "_meta": {"title": "MODEL Z-Image-Turbo (bf16, Comfy-Org repack)"},
+    "inputs": {"unet_name": "z_image_turbo_bf16.safetensors", "weight_dtype": "default"}
+  },
+  "11": {
+    "class_type": "CLIPLoader",
+    "_meta": {"title": "TEXT ENCODER Qwen3-4B (type lumina2)"},
+    "inputs": {"clip_name": "qwen_3_4b.safetensors", "type": "lumina2", "device": "default"}
+  },
+  "12": {
+    "class_type": "VAELoader",
+    "_meta": {"title": "VAE ae.safetensors (license UNVERIFIED)"},
+    "inputs": {"vae_name": "ae.safetensors"}
+  },
+  "20": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {"title": "PROMPT front costume"},
+    "inputs": {"text": "REPLACE_front_costume_prompt", "clip": ["11", 0]}
+  },
+  "21": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {"title": "PROMPT turn lining"},
+    "inputs": {"text": "REPLACE_turn_lining_prompt", "clip": ["11", 0]}
+  },
+  "22": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {"title": "NEGATIVE (empty; cfg 1.0)"},
+    "inputs": {"text": "", "clip": ["11", 0]}
+  },
+  "30": {
+    "class_type": "VAEEncode",
+    "_meta": {"title": "FRONT encode base"},
+    "inputs": {"pixels": ["1", 0], "vae": ["12", 0]}
+  },
+  "31": {
+    "class_type": "KSampler",
+    "_meta": {"title": "FRONT sample (img2img, Turbo steps)"},
+    "inputs": {
+      "model": ["10", 0],
+      "seed": 0,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": ["20", 0],
+      "negative": ["22", 0],
+      "latent_image": ["30", 0],
+      "denoise": 0.5
+    }
+  },
+  "32": {
+    "class_type": "VAEDecode",
+    "_meta": {"title": "FRONT decode"},
+    "inputs": {"samples": ["31", 0], "vae": ["12", 0]}
+  },
+  "33": {
+    "class_type": "ImageCompositeMasked",
+    "_meta": {"title": "FRONT composite (costume mask only)"},
+    "inputs": {"destination": ["1", 0], "source": ["32", 0], "x": 0, "y": 0, "resize_source": false, "mask": ["3", 0]}
+  },
+  "34": {
+    "class_type": "SaveImage",
+    "_meta": {"title": "OUTPUT front"},
+    "inputs": {"images": ["33", 0], "filename_prefix": "live2d_costume/front"}
+  },
+  "40": {
+    "class_type": "VAEEncode",
+    "_meta": {"title": "TURN encode base"},
+    "inputs": {"pixels": ["2", 0], "vae": ["12", 0]}
+  },
+  "41": {
+    "class_type": "KSampler",
+    "_meta": {"title": "TURN sample (img2img, Turbo steps)"},
+    "inputs": {
+      "model": ["10", 0],
+      "seed": 0,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": ["21", 0],
+      "negative": ["22", 0],
+      "latent_image": ["40", 0],
+      "denoise": 0.5
+    }
+  },
+  "42": {
+    "class_type": "VAEDecode",
+    "_meta": {"title": "TURN decode"},
+    "inputs": {"samples": ["41", 0], "vae": ["12", 0]}
+  },
+  "43": {
+    "class_type": "ImageCompositeMasked",
+    "_meta": {"title": "TURN composite (lining mask only)"},
+    "inputs": {"destination": ["2", 0], "source": ["42", 0], "x": 0, "y": 0, "resize_source": false, "mask": ["4", 0]}
+  },
+  "44": {
+    "class_type": "SaveImage",
+    "_meta": {"title": "OUTPUT turn"},
+    "inputs": {"images": ["43", 0], "filename_prefix": "live2d_costume/turn"}
+  },
+  "50": {
+    "class_type": "ImageCompositeMasked",
+    "_meta": {"title": "MOUTH normal (mask composite, no generation)"},
+    "inputs": {"destination": ["33", 0], "source": ["6", 0], "x": 0, "y": 0, "resize_source": false, "mask": ["5", 0]}
+  },
+  "51": {
+    "class_type": "SaveImage",
+    "_meta": {"title": "OUTPUT mouth_normal"},
+    "inputs": {"images": ["50", 0], "filename_prefix": "live2d_costume/mouth_normal"}
+  },
+  "52": {
+    "class_type": "ImageCompositeMasked",
+    "_meta": {"title": "MOUTH discovery (mask composite, no generation)"},
+    "inputs": {"destination": ["33", 0], "source": ["7", 0], "x": 0, "y": 0, "resize_source": false, "mask": ["5", 0]}
+  },
+  "53": {
+    "class_type": "SaveImage",
+    "_meta": {"title": "OUTPUT mouth_discovery"},
+    "inputs": {"images": ["52", 0], "filename_prefix": "live2d_costume/mouth_discovery"}
+  }
+}
