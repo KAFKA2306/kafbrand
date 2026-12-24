@@ -14,7 +14,7 @@
 schema_version: "0.1"
 notes: "chibi-voice CLI で生成した固定文言5本の実測記入例。SilentCipherデコーダはローカルに無く、透かし残存は未検証（詳細は watermark-check-v0.md）。"
 assets:
-  - asset_id: "chibi-voice/cue_1"
+  - asset_id: "asset_chibi_tts_torano_cue_001"
     utterance_id: "cue_1"
     text: "衣装の試着が完了しました。"
     kana: "イショウノシチャクガカンリョウシマシタ"
@@ -38,7 +38,7 @@ assets:
     human_edits: "none (chibi-voice CLI が PCM_16 で直接書き出し、事後編集なし)"
     intended_uses: ["UI固定文言の音声キュー", "kafbrand配布物の同梱サンプル（権利台帳登録後）"]
     notes: "tts_1.json audio_sec=2.517, sample_rate=24000, model=chibi-tts-torano, voice=torano。text/kana は asr_1.json（ASR）由来でTTS入力原文は未ログ。"
-  - asset_id: "chibi-voice/cue_2"
+  - asset_id: "asset_chibi_tts_torano_cue_002"
     utterance_id: "cue_2"
     text: "試着に失敗しました。もう一度お試しください。"
     kana: "シチャクニシッパイシマシタ_モウイチドオタメシクダサイ"
@@ -62,7 +62,7 @@ assets:
     human_edits: "none (chibi-voice CLI が PCM_16 で直接書き出し、事後編集なし)"
     intended_uses: ["UI固定文言の音声キュー", "kafbrand配布物の同梱サンプル（権利台帳登録後）"]
     notes: "tts_2.json audio_sec=4.117, sample_rate=24000, model=chibi-tts-torano, voice=torano。text/kana は asr_2.json（ASR）由来でTTS入力原文は未ログ。"
-  - asset_id: "chibi-voice/cue_3"
+  - asset_id: "asset_chibi_tts_torano_cue_003"
     utterance_id: "cue_3"
     text: "再診断が必要です。画面の案内に従ってください。"
     kana: "サイシンダンガヒツヨウデス_ガメンノアンナイニシタガッテクダサイ"
@@ -86,7 +86,7 @@ assets:
     human_edits: "none (chibi-voice CLI が PCM_16 で直接書き出し、事後編集なし)"
     intended_uses: ["UI固定文言の音声キュー", "kafbrand配布物の同梱サンプル（権利台帳登録後）"]
     notes: "tts_3.json audio_sec=4.555, sample_rate=24000, model=chibi-tts-torano, voice=torano。TTS入力原文は 2026-12-25 の再生成で確定: 入力「再診断が必要です。画面の案内に従ってください。」、seed=42、chibi_voice_cli.py tts --model chibi-tts-torano --voice torano --seed 42 で再生成した WAV は既存 cue_3.wav と同一バイト（SHA-256・サイズ一致）。ASR（asr_3.json, 2026-12-23）は「最新段が必要です。」と認識したが、再診断と最新段は読みが同じ（サイシンダン）で、ASR は同音異義を区別できない。耳での確認は未実施。"
-  - asset_id: "chibi-voice/cue_4"
+  - asset_id: "asset_chibi_tts_torano_cue_004"
     utterance_id: "cue_4"
     text: "修復が完了しました。先へ進めます。"
     kana: "シュウフクガカンリョウシマシタ_サキエススメマス"
@@ -110,7 +110,7 @@ assets:
     human_edits: "none (chibi-voice CLI が PCM_16 で直接書き出し、事後編集なし)"
     intended_uses: ["UI固定文言の音声キュー", "kafbrand配布物の同梱サンプル（権利台帳登録後）"]
     notes: "tts_4.json audio_sec=3.84, sample_rate=24000, model=chibi-tts-torano, voice=torano。text/kana は asr_4.json（ASR）由来でTTS入力原文は未ログ。"
-  - asset_id: "chibi-voice/cue_5"
+  - asset_id: "asset_chibi_tts_torano_cue_005"
     utterance_id: "cue_5"
     text: "準備ができました。内容を確認してください。"
     kana: "ジュンビガデキマシタ_ナイヨウヲカクニンシテクダサイ"
