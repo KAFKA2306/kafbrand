@@ -16,7 +16,16 @@
 
 - 採った案: 「選ぶ → 変わる → 次が楽しみ」の3拍を核にした、手帳（仮称）型の体験。詳細は [experience-design.md](experience-design.md)。
 - 決めていない項目は、各文書の「未確認」に列挙しています。推測で値を埋めていません。
-- 既存の記録と衝突した点: [identity-persona-draft §5-6](../canon-draft/identity-persona-draft.md) の (d)「普段は静かで、発見時だけ口が大きく開く」は、オーナーの「超明るく大きい口」と衝突するため、この増分では採っていません（口差分の検証条件は残しています）。
+## オーナー承認による正本の改定（2026-12-25）
+
+オーナーが「好みを優先し、該当の正本を承認で改める」を承認したため、次を改めた。
+
+| 改めた正本 | 改定の内容 |
+| --- | --- |
+| [docs/canon-draft/identity-persona-draft.md](../canon-draft/identity-persona-draft.md) | §1 の色の改定案、§4 の 4、§5 の (d)、§6.1、§6.3。旧 (d)「普段は静かな口」を「明るい大きな口を基本に、真顔の一箇所を意外さにする」へ |
+| [docs/color-system.md](../color-system.md) | 適用規則5（既存キャストの刷新は、承認済みの方向に沿い、実物は各 project で個別に行う）と改定日 |
+
+改定しなかったもの: `canon/`、`rights/`、`templates/`、`schemas/`、音声の正本（`canon/voice.yaml`、`pronunciation.tsv`）、yt3 の音声挙動。
 
 ## 守ること
 
