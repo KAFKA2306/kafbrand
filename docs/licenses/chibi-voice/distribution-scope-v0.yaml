@@ -103,12 +103,12 @@ package_files:
     size_bytes: 248
     role: "generation-metadata"
   - name: "docs/licenses/chibi-voice/provenance-example.yaml"
-    sha256: "02357deb6b2348fdbc5bea3689c14f9d99cd5fc5e7137239af959e768ff751b1"
-    size_bytes: 10540
+    sha256: "ef174200d56c167286bffdc55fdb96991ac5570dabb0f12e1524ee88c806d7cf"
+    size_bytes: 11012
     role: "provenance"
   - name: "docs/licenses/chibi-voice/watermark-check-v0.md"
-    sha256: "c67d449fcd8135d582a3c3013739f580a700fdf0eb32bc59126e507d94de32ff"
-    size_bytes: 6651
+    sha256: "3b71220c827aaa9ab5f659723d01c4fe18be2859980bcb0d60e70640edb409c6"
+    size_bytes: 7472
     role: "watermark-verification-note"
   - name: "docs/licenses/chibi-voice/CREDITS.md"
     sha256: "c20c52b9e7c2467eac0f81fbd5ecb5b640ce751ea090b4a9b98bda4bd3473a23"

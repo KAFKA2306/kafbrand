@@ -72,3 +72,9 @@
 1. SilentCipher デコーダを互換 torch の隔離 venv で用意し、公式手順で cue_1..5.wav を検査して `watermark_checked` を `decoder_detected` / `decoder_not_detected` に更新する。
 2. デコーダの重み・ライセンス・バージョンを検証記録に残す。
 3. 配布前に、上流の最新 README / model card / config.json を再取得して記述差分を確認する。
+
+## 追記 2026-12-25（cue_3 の入力原文確定）
+
+- cue_3 を `chibi-voice tts --model chibi-tts-torano --voice torano --seed 42` で「再診断が必要です。画面の案内に従ってください。」から再生成した。2 回とも既存 `cue_3.wav` と同一バイトで、SHA-256 は `3d4a7b6120f22b8f024585162fca8fd8e8a69aa8ed447e913e59a380aba5f312`、サイズ 218668 bytes、音声長 4.555 s（109312 samples / 24000 Hz）のまま変わらない。
+- 上表の cue_3 の行は変更なし。デコーダ不在のため透かし残存は引き続き未検証。
+- 同じ WAV を ASR（chibi-asr）で再確認すると「最新段が必要です。」と認識した。再診断と最新段は読みが同じ（サイシンダン）で、ASR は区別できない。耳での確認は未実施。

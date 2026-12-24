@@ -168,7 +168,7 @@ entries:
     disclosure_policy: "AI合成音声（chibi-tts-torano / voice torano / seed 42）であることを来歴・クレジットで開示"
     voice_impersonation_guard: []
     status: approved
-    notes: 'license_tag=project-generated-output; sha256=3d4a7b6120f22b8f024585162fca8fd8e8a69aa8ed447e913e59a380aba5f312; size_bytes=218668; audio_sec=4.555; sample_rate=24000; text=再診断が必要です。画面の案内に従ってください。; seed=42; model_version=0.1.0; generated_at=2026-12-23; watermark_declared="none_stated_for_chibi_tts_torano_outputs (teacher Irodori-TTS official output carries SilentCipher)"; path=<TEMP_AUDIO_DIR>/cue_3.wav; tts_json=<TEMP_AUDIO_DIR>/tts_3.json; price_jpy=0 (no purchase fee)'
+    notes: 'license_tag=project-generated-output; sha256=3d4a7b6120f22b8f024585162fca8fd8e8a69aa8ed447e913e59a380aba5f312; size_bytes=218668; audio_sec=4.555; sample_rate=24000; text=再診断が必要です。画面の案内に従ってください。; input_text_verified=2026-12-25 (再生成で同一バイト・同一sha256、seed=42); asr_text=最新段が必要です。画面の案内に従ってください。(ASR同音異義、読みは同じサイシンダン); seed=42; model_version=0.1.0; generated_at=2026-12-23; watermark_declared="none_stated_for_chibi_tts_torano_outputs (teacher Irodori-TTS official output carries SilentCipher)"; path=<TEMP_AUDIO_DIR>/cue_3.wav; tts_json=<TEMP_AUDIO_DIR>/tts_3.json; price_jpy=0 (no purchase fee)'
     purchase_status: "not_applicable"
     confirmed_date: "2026-12-23"
     price_jpy: 0
