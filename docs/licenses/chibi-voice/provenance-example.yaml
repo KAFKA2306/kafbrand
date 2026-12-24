@@ -9,7 +9,8 @@
 #   - seed=42 と生成日 2026-12-23 は生成時の指定・記録による。tts_*.json には seed が無い。
 #   - generated_at は WAV ファイルの mtime（+09:00）。
 #   - text/kana は TTS 入力ログが残っていないため asr_*.json の ASR 結果。
-#     cue_3 は ASR が「最新段」と認識しており、入力原文と異なる可能性がある。
+#     cue_1,2,4,5 の text/kana は ASR 由来で TTS 入力原文は未ログ。
+#     cue_3 の入力原文は 2026-12-25 の再生成（seed 42、同一バイト・同一SHA-256）で確定した（notes 参照）。
 schema_version: "0.1"
 notes: "chibi-voice CLI で生成した固定文言5本の実測記入例。SilentCipherデコーダはローカルに無く、透かし残存は未検証（詳細は watermark-check-v0.md）。"
 assets:
@@ -63,7 +64,7 @@ assets:
     notes: "tts_2.json audio_sec=4.117, sample_rate=24000, model=chibi-tts-torano, voice=torano。text/kana は asr_2.json（ASR）由来でTTS入力原文は未ログ。"
   - asset_id: "chibi-voice/cue_3"
     utterance_id: "cue_3"
-    text: "最新段が必要です。画面の案内に従ってください。"
+    text: "再診断が必要です。画面の案内に従ってください。"
     kana: "サイシンダンガヒツヨウデス_ガメンノアンナイニシタガッテクダサイ"
     voice: "torano"
     model_name: "chibi-tts-torano"
@@ -84,7 +85,7 @@ assets:
     wav_sha256: "3d4a7b6120f22b8f024585162fca8fd8e8a69aa8ed447e913e59a380aba5f312"
     human_edits: "none (chibi-voice CLI が PCM_16 で直接書き出し、事後編集なし)"
     intended_uses: ["UI固定文言の音声キュー", "kafbrand配布物の同梱サンプル（権利台帳登録後）"]
-    notes: "tts_3.json audio_sec=4.555, sample_rate=24000, model=chibi-tts-torano, voice=torano。text/kana は asr_3.json（ASR）由来でTTS入力原文は未ログ。ASRは「最新段」と認識しており、入力原文（例: 最新版）と不一致の可能性がある。"
+    notes: "tts_3.json audio_sec=4.555, sample_rate=24000, model=chibi-tts-torano, voice=torano。TTS入力原文は 2026-12-25 の再生成で確定: 入力「再診断が必要です。画面の案内に従ってください。」、seed=42、chibi_voice_cli.py tts --model chibi-tts-torano --voice torano --seed 42 で再生成した WAV は既存 cue_3.wav と同一バイト（SHA-256・サイズ一致）。ASR（asr_3.json, 2026-12-23）は「最新段が必要です。」と認識したが、再診断と最新段は読みが同じ（サイシンダン）で、ASR は同音異義を区別できない。耳での確認は未実施。"
   - asset_id: "chibi-voice/cue_4"
     utterance_id: "cue_4"
     text: "修復が完了しました。先へ進めます。"
