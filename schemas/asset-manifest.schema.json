@@ -3,7 +3,7 @@
   "$id": "https://github.com/KAFKA2306/kafbrand/schemas/asset-manifest.schema.json",
   "title": "kafbrand asset manifest entry",
   "type": "object",
-  "required": ["id", "domain", "type", "sha256", "license_tag", "privacy", "status", "created_at", "updated_at"],
+  "required": ["id", "domain", "type", "sha256", "license_tag", "rights_record_id", "privacy", "status", "provenance", "created_at", "updated_at"],
   "properties": {
     "id": {"type": "string", "minLength": 1},
     "domain": {
@@ -14,11 +14,13 @@
     "path": {"type": "string"},
     "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
     "license_tag": {"type": "string", "minLength": 1},
+    "rights_record_id": {"type": "string", "minLength": 1, "description": "Exact rights-ledger entry asset_id; validator requires one matching record."},
     "privacy": {"type": "string", "enum": ["public", "internal", "local_only"]},
     "status": {"type": "string", "enum": ["draft", "review", "approved", "deprecated"]},
     "split": {"type": "string", "enum": ["train", "valid", "test", "none"]},
     "provenance": {
       "type": "object",
+      "required": ["source_asset", "author", "tool", "model", "version", "seed", "prompt", "workflow", "human_edits"],
       "properties": {
         "source_asset": {"type": "string"},
         "author": {"type": "string"},
