@@ -27,6 +27,7 @@ node_modules/
 Thumbs.db
 
 # dbt / DuckDB build artifacts
+dbt/.user.yml
 dbt/kafbrand.duckdb
 dbt/kafbrand.duckdb.wal
 dbt/target/
