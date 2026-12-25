@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_rights__summary_by_domain
+    description: 分野別の権利台帳集計ビュー
+    columns:
+      - name: domain
+        tests:
+          - not_null
+          - unique
+      - name: total_assets
+        tests:
+          - not_null

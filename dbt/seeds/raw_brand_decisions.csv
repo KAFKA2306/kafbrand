@@ -1,0 +1,7 @@
+decision_id,topic,decision_value,status,source_doc,notes
+brand_primary_color,color,#A8DDF4 (ラムネ水色),approved,docs/color-system.md,面・縁取り・アクセント用。文字色には使わない（白地対比1.47:1）。
+brand_base_background,color,#FFFFFF (白ベース),approved,docs/brand/brand-guide.md,明るく爽やかな基本の地。
+brand_flagship_character,character,日向はるか,draft,docs/brand/haruka-character-design.md,読み『ヒナタハルカ』と権利帰属はオーナー最終確認待ち。
+brand_voice_provisional,voice,chibi-tts-torano / torano,draft,canon/voice.yaml,仮の声の正本。yt3が参照する契約のため変更禁止。
+brand_bgm_spec,bgm,120-160 BPM / 四つ打ちユーロビート・レイヴ系,draft,docs/brand/brand-guide.md,制作手段・音量比・権利登録は未確定。
+comfyui_ae_vae_hold,rights,commercial_allowed=false (保留),draft,rights/comfyui-base-models-ledger-v0.yaml,FLUX.1-dev と FLUX.1-schnell の両方に同一sha256が存在するため商用保留。

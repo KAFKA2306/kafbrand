@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: mart_rights_catalog
+    description: オーナー確認用の権利台帳カタログ
+    columns:
+      - name: asset_id
+        tests:
+          - not_null
+          - unique
+
+  - name: mart_voice_eval_status
+    description: カテゴリ別の音声発音評価サマリー
+    columns:
+      - name: category
+        tests:
+          - not_null
+          - unique
+
+  - name: mart_kafbrand_overview
+    description: kafbrand 全体の主要指標サマリー
+    columns:
+      - name: metric_key
+        tests:
+          - not_null
+          - unique

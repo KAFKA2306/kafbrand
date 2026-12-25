@@ -1,0 +1,7 @@
+kafbrand:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: kafbrand.duckdb
+      threads: 1

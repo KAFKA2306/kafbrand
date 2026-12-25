@@ -1,0 +1,2 @@
+voice_key,status,language,voice_status,engine,model,model_version,speaker_id,rights_ledger_asset_id,prohibited_imitations,synthetic_voice_notice,credit_text
+default_narrator,draft,ja,provisional,chibi-tts,chibi-tts-torano,0.1.0,torano,asset_chibi_tts_torano_model_001,true,true,Generated with chibi-tts-torano (Apache-2.0)

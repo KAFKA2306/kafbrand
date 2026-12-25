@@ -25,3 +25,10 @@ __pycache__/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# dbt / DuckDB build artifacts
+dbt/kafbrand.duckdb
+dbt/kafbrand.duckdb.wal
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
